@@ -10,8 +10,9 @@ namespace IndieGameUISystem
 {
     public class CharacterCanvasContainer : CanvasContainerBase
     {
+        // assign data programmatically
         [HideInInspector] public Character _CharacterOwner;
-        [HideInInspector] public TMP_Text _DamageTakenText; // assign data programmatically
+        [HideInInspector] public TMP_Text _DamageTakenText;
 
         [Header("Manually Setup")]
         public Image _VisualDamageIMG; // attached image manually

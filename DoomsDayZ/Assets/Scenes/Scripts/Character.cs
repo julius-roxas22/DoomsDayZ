@@ -70,7 +70,7 @@ namespace IndieGameCharacterControllerSystem
             _DamageDetector = GetComponent<DamageDetector>();
 
             _HealthSystem = GetComponent<HealthSystem>();
-            CharacterManager.GetInstance._AddCharacterList(this);
+            CharacterManager._GetInstance._AddCharacterList(this);
 
         }
 
@@ -266,7 +266,7 @@ namespace IndieGameCharacterControllerSystem
             if (!_SubController.enabled)//temporary vanish dead body
             {
                 Destroy(gameObject);//later we add some animation screen death for player
-                CharacterManager.GetInstance._Characters.Remove(this);
+                CharacterManager._GetInstance._Characters.Remove(this);
             }
         }
     }

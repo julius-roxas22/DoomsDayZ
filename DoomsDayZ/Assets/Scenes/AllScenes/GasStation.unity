@@ -7160,6 +7160,11 @@ PrefabInstance:
       objectReference: {fileID: 926392020}
     - target: {fileID: 4191170205796507877, guid: d8a80ef01bb772e47af1d548afbbf9ce,
         type: 3}
+      propertyPath: bottomTextContainerObject
+      value: 
+      objectReference: {fileID: 313711365}
+    - target: {fileID: 4191170205796507877, guid: d8a80ef01bb772e47af1d548afbbf9ce,
+        type: 3}
       propertyPath: _BottomTextContainerObject
       value: 
       objectReference: {fileID: 313711365}

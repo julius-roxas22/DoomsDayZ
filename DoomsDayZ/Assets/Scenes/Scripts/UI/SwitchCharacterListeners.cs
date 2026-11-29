@@ -18,10 +18,10 @@ namespace IndieGameGameControllerSystem
 
         public void _NextCharacter()
         {
-            GameController gameController = GameManager.GetInstance._GetGameController();
+            GameController gameController = GameManager._GetInstance._GetGameController();
             GameControllerData gameControllerData = gameController._GameControllerData;
 
-            if (CharacterManager.GetInstance._Characters.Count - 1 > gameControllerData._CharacterIndex)
+            if (CharacterManager._GetInstance._Characters.Count - 1 > gameControllerData._CharacterIndex)
             {
                 gameControllerData._CharacterIndex++;
             }
@@ -30,18 +30,18 @@ namespace IndieGameGameControllerSystem
                 gameControllerData._CharacterIndex = 0;
             }
 
-            gameController._Character = CharacterManager.GetInstance._GetCharacterByIndex(gameControllerData._CharacterIndex);
+            gameController._Character = CharacterManager._GetInstance._GetCharacterByIndex(gameControllerData._CharacterIndex);
             gameControllerData._CharacterName = gameController._Character.name;
             gameControllerData._CharacterAllyType = gameController._Character._AllyType;
             gameControllerData._CharacterCameraNameType = gameController._Character._CharacterNameType;
 
             setCharacterDetails(gameController._Character);
-            CameraManager.GetInstance._SelectedCharacters(gameControllerData._CharacterCameraNameType);
+            CameraManager._GetInstance._SelectedCharacters(gameControllerData._CharacterCameraNameType);
         }
 
         public void _PrevCharacter()
         {
-            GameController gameController = GameManager.GetInstance._GetGameController();
+            GameController gameController = GameManager._GetInstance._GetGameController();
             GameControllerData gameControllerData = gameController._GameControllerData;
 
             if (gameControllerData._CharacterIndex > 0)
@@ -50,16 +50,16 @@ namespace IndieGameGameControllerSystem
             }
             else
             {
-                gameControllerData._CharacterIndex = CharacterManager.GetInstance._Characters.Count - 1;
+                gameControllerData._CharacterIndex = CharacterManager._GetInstance._Characters.Count - 1;
             }
 
-            gameController._Character = CharacterManager.GetInstance._GetCharacterByIndex(gameControllerData._CharacterIndex);
+            gameController._Character = CharacterManager._GetInstance._GetCharacterByIndex(gameControllerData._CharacterIndex);
             gameControllerData._CharacterName = gameController._Character.name;
             gameControllerData._CharacterAllyType = gameController._Character._AllyType;
             gameControllerData._CharacterCameraNameType = gameController._Character._CharacterNameType;
 
             setCharacterDetails(gameController._Character);
-            CameraManager.GetInstance._SelectedCharacters(gameControllerData._CharacterCameraNameType);
+            CameraManager._GetInstance._SelectedCharacters(gameControllerData._CharacterCameraNameType);
         }
 
         private void setCharacterDetails(Character character)
@@ -72,7 +72,7 @@ namespace IndieGameGameControllerSystem
 
         public void _CharacterLockin()
         {
-            CameraManager.GetInstance._SelectedCharacters(_ECameraCharacterSelectParameters.Default);
+            CameraManager._GetInstance._SelectedCharacters(_ECameraCharacterSelectParameters.Default);
         }
     }
 }

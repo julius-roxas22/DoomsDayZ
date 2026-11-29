@@ -63,7 +63,7 @@ namespace IndieGameAnimationStateData
 
         private void playFootStep()
         {
-            source = AudioManager.GetInstance._GetAudioSource(progress, _EAudioType.FOOT_STEP);
+            source = AudioManager._GetInstance._GetAudioSource(progress, _EAudioType.FOOT_STEP);
             source.clip = progress._GetClip(_EAudioType.FOOT_STEP);
             source.Play();
         }

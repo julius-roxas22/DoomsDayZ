@@ -83,7 +83,7 @@ namespace IndieGameAnimationStateData
 
         private void detachWeapon(Character character)
         {
-            PlayerVault playerVault = GameManager.GetInstance._GetPlayerVault();
+            PlayerVault playerVault = GameManager._GetInstance._GetPlayerVault();
 
             if (null == character._WeaponOnHand)
             {

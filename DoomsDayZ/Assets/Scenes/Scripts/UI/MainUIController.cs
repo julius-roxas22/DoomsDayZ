@@ -17,7 +17,7 @@ namespace IndieGameGameControllerSystem
 
         void Update()
         {
-            if (VirtualInputManager.GetInstance._IsPressedESC)
+            if (VirtualInputManager._GetInstance._IsPressedESC)
             {
                 if (!isShowedPanel)
                 {

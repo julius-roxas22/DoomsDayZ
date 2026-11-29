@@ -28,7 +28,7 @@ namespace IndieGameAnimationStateData
             float current = healthSystem._DefenseData._CurrentHealth + (healthSystem._DefenseData._MaximumHealth * 0.24f); // 24% health increase
             healthSystem._DefenseData._CurrentHealth = Mathf.Clamp(current, 1f, healthSystem._DefenseData._MaximumHealth);
 
-            GameManager.GetInstance._GetGameUI()._UpdatePlayerHealthBar(character);
+            GameManager._GetInstance._GetGameUI()._UpdatePlayerHealthBar(character);
         }
     }
 }

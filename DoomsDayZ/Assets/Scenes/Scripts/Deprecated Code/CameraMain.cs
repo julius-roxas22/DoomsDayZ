@@ -69,7 +69,7 @@ namespace IndieGameCameraSystem
         {
             if (null == character)
             {
-                foreach (Character c in CharacterManager.GetInstance._Characters)
+                foreach (Character c in CharacterManager._GetInstance._Characters)
                 {
                     if (c._SubController.enabled)
                     {

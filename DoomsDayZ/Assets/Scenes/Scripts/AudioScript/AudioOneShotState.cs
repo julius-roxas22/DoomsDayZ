@@ -33,7 +33,7 @@ namespace IndieGameAnimationStateData
 
             if (onStartOneShot)
             {
-                source = AudioManager.GetInstance._GetAudioSource(progress, audioType);
+                source = AudioManager._GetInstance._GetAudioSource(progress, audioType);
                 source.PlayOneShot(progress._GetClip(audioType));
             }
         }
@@ -52,7 +52,7 @@ namespace IndieGameAnimationStateData
 
             if (stateInfo.normalizedTime >= soundEffectTiming)
             {
-                source = AudioManager.GetInstance._GetAudioSource(progress, audioType);
+                source = AudioManager._GetInstance._GetAudioSource(progress, audioType);
                 source.clip = progress._GetClip(audioType);
                 source.Play();
                 inUpdateIsPlaying = true;
@@ -63,7 +63,7 @@ namespace IndieGameAnimationStateData
         {
             if (onExitOneShot)
             {
-                source = AudioManager.GetInstance._GetAudioSource(progress, audioType);
+                source = AudioManager._GetInstance._GetAudioSource(progress, audioType);
                 source.PlayOneShot(progress._GetClip(audioType));
             }
 

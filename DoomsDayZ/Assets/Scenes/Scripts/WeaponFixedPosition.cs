@@ -28,13 +28,13 @@ namespace IndieGameAnimationStateData
 
             if (null == hotBar)
             {
-                hotBar = GameManager.GetInstance._GetItemHotbarContainer();
+                hotBar = GameManager._GetInstance._GetItemHotbarContainer();
             }
 
             //add it into the weapon manager to handle it specific character with weapon list
             if (!character._SubController.enabled)
             {
-                character._NPCBase._Weapon = PoolProjectileManager.GetInstance._GetProjectile(character, _EProjectileType.Rock);
+                character._NPCBase._Weapon = PoolObjectManager._GetInstance._GetProjectile(character, _EProjectileType.Rock);
                 character._NPCBase._Weapon.SetActive(false);
                 return;
             }
@@ -79,7 +79,7 @@ namespace IndieGameAnimationStateData
         //player
         private void setWeaponPosition(Character character)
         {
-            PlayerVault playerVault = GameManager.GetInstance._GetPlayerVault();
+            PlayerVault playerVault = GameManager._GetInstance._GetPlayerVault();
 
             if (null != hotBar._ActivatedItemSlotContainer)
             {

@@ -16,7 +16,7 @@ namespace IndieGameGameControllerSystem
         {
             if (null == characterSpawnObj)
             {
-                GameController gameController = GameManager.GetInstance._GetGameController();
+                GameController gameController = GameManager._GetInstance._GetGameController();
                 GameControllerData gameControllerData = gameController._GameControllerData;
 
                 characterSpawnObj = Instantiate(Resources.Load<GameObject>(gameControllerData._CharacterName), transform.position, Quaternion.identity);

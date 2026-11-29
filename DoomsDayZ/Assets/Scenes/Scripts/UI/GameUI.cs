@@ -14,9 +14,9 @@ namespace IndieGameUISystem
     {
         //basic draggable setup
         [Header("Bottom UI Container Setup")]
-        public GameObject _BottomTextContainerObject;
         public Slider _SliderScreenUIPlayerHealthBar;
         public Slider _SliderScreenUIPlayerStaminaBar;
+        [SerializeField] private GameObject bottomTextContainerObject;
         [SerializeField] private GameObject menuPanelObject;
 
         //programmed in code setup
@@ -26,9 +26,11 @@ namespace IndieGameUISystem
         public List<CanvasContainerBase> _CanvasContainerList = new List<CanvasContainerBase>();
 
         private bool menuPanel;
+        private RectTransform bottomUIContainerRectTransform;
 
         private void Awake()
         {
+            bottomUIContainerRectTransform = bottomTextContainerObject.GetComponent<RectTransform>();
             if (null != menuPanelObject)
             {
                 menuPanelObject.SetActive(false);
@@ -39,7 +41,7 @@ namespace IndieGameUISystem
         {
             if (null == _GameController)
             {
-                _GameController = GameManager.GetInstance._GetGameController();
+                _GameController = GameManager._GetInstance._GetGameController();
                 setCharacterHealthBar();
                 setCharacterStamina();
             }
@@ -62,6 +64,17 @@ namespace IndieGameUISystem
             if (!_CanvasContainerList.Contains(container))
             {
                 _CanvasContainerList.Add(container);
+            }
+        }
+
+        public void _ShowBottomTextUI()
+        {
+            GameObject obj = PoolObjectManager._GetInstance._GetProjectile(1, _EProjectileType.BottomTextUI);
+            if (null != obj)
+            {
+                obj.transform.SetParent(bottomUIContainerRectTransform);
+                obj.transform.localPosition = Vector3.zero;
+                obj.transform.localRotation = Quaternion.identity;
             }
         }
 

@@ -19,16 +19,16 @@ namespace IndieGameUISystem
 
         protected virtual void Awake()
         {
-            if (null != GameManager.GetInstance._GetGameUI()) // check if there is a game ui object in the scene, to prevent error when start game
+            if (null != GameManager._GetInstance._GetGameUI()) // check if there is a game ui object in the scene, to prevent error when start game
             {
-                GameManager.GetInstance._GetGameUI()._AddDicCanvasContainer(this);
+                GameManager._GetInstance._GetGameUI()._AddDicCanvasContainer(this);
             }
             //Time.timeScale = 0.2f;
         }
 
         protected virtual void Update()
         {
-            Vector3 direction = CameraManager.GetInstance._Cam.transform.position - transform.position;
+            Vector3 direction = CameraManager._GetInstance._Cam.transform.position - transform.position;
             direction.x = 0f;
             transform.rotation = Quaternion.LookRotation(-direction);
         }

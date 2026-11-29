@@ -36,13 +36,13 @@ namespace IndieGameManagersSystem
                 weaponList.Add(weapon);
             }
 
-            PlayerVault vault = GameManager.GetInstance._GetPlayerVault();
+            PlayerVault vault = GameManager._GetInstance._GetPlayerVault();
             vault._Owner = character;
             if (!vault._Items.Contains(weapon))
             {
                 vault._Items.Add(weapon);
             }
-            GameManager.GetInstance._GetItemHotbarContainer()._SetItemHeld(weapon);
+            GameManager._GetInstance._GetItemHotbarContainer()._SetItemHeld(weapon);
         }
 
         //TODO: bug here
@@ -59,8 +59,8 @@ namespace IndieGameManagersSystem
             {
                 weaponList.Remove(weapon);
             }
-            GameManager.GetInstance._GetPlayerVault()._RemoveItems(weapon);
-            GameManager.GetInstance._GetItemHotbarContainer()._ResetSlotContainer();
+            GameManager._GetInstance._GetPlayerVault()._RemoveItems(weapon);
+            GameManager._GetInstance._GetItemHotbarContainer()._ResetSlotContainer();
         }
 
         public List<GameObject> _GetWeaponList(Character c)

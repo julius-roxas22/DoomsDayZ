@@ -17,9 +17,9 @@ namespace IndieGameAnimationStateData
 
         public override void OnEnterAnimation(Character character, AnimatorStateInfo stateInfo, Animator animator)
         {
-            if (AttackManager.GetInstance._CurrentAttacks.Count > 0) // just to clear the current attacks in the list when it get hit
+            if (AttackManager._GetInstance._CurrentAttacks.Count > 0) // just to clear the current attacks in the list when it get hit
             {
-                AttackManager.GetInstance._CurrentAttacks.RemoveAll(e => AttackManager.GetInstance._CurrentAttacks.Contains(e));
+                AttackManager._GetInstance._CurrentAttacks.RemoveAll(e => AttackManager._GetInstance._CurrentAttacks.Contains(e));
             }
 
             if (character._SubController.enabled && character._Controller._IsJumped)

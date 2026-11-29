@@ -142,7 +142,7 @@ namespace IndieGameCharacterControllerSystem
         private void deathSoundEffect()
         {
             //AudioProgress progress
-            source = AudioManager.GetInstance._GetAudioSource(progress, _EAudioType.DIE);
+            source = AudioManager._GetInstance._GetAudioSource(progress, _EAudioType.DIE);
             source.PlayOneShot(progress._GetClip(_EAudioType.DIE));
         }
 

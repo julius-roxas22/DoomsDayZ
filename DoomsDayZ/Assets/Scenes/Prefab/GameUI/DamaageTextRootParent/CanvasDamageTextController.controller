@@ -66,6 +66,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dac3b011ab435214aa14b583e15634a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  disableOnStart: 1
+  disableOnUpdate: 0
+  disableOnExit: 0
+  timing: 0
 --- !u!91 &9100000
 AnimatorController:
   m_ObjectHideFlags: 0

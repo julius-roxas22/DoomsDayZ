@@ -24,9 +24,9 @@ namespace IndieGameAttackSystem
 
         void Update()
         {
-            if (AttackManager.GetInstance._CurrentAttacks.Count > 0)
+            if (AttackManager._GetInstance._CurrentAttacks.Count > 0)
             {
-                foreach (AttackInfo info in AttackManager.GetInstance._CurrentAttacks)
+                foreach (AttackInfo info in AttackManager._GetInstance._CurrentAttacks)
                 {
                     if (null == info)
                     {
@@ -90,13 +90,13 @@ namespace IndieGameAttackSystem
                         audioType = data._AudioType;
                     }
                 }
-                attackerSource = AudioManager.GetInstance._GetAudioSource(progress, audioType);
+                attackerSource = AudioManager._GetInstance._GetAudioSource(progress, audioType);
                 attackerSource.clip = progress._GetClip(audioType);
             }
             else
             {
                 progress = attacker.GetComponent<AudioProgress>();
-                attackerSource = AudioManager.GetInstance._GetAudioSource(progress, _EAudioType.FIST);
+                attackerSource = AudioManager._GetInstance._GetAudioSource(progress, _EAudioType.FIST);
                 attackerSource.clip = progress._GetClip(_EAudioType.FIST);
             }
 
@@ -134,7 +134,7 @@ namespace IndieGameAttackSystem
         //i want to enable the pure ragdoll death only once
         private void takeDamage(AttackInfo info)
         {
-            CameraManager.GetInstance._TriggerShakeCamera(0.55f);
+            CameraManager._GetInstance._TriggerShakeCamera(0.55f);
 
             if (!info._BaseDamageType._AttackersAttack.Add(info._Attacker))//prevent consecutive damage when its collide
             {
@@ -154,7 +154,7 @@ namespace IndieGameAttackSystem
             //check if can turn on the ragdoll wizzard
             //check if there is a hit reaction activated
             //shake the camera within range
-            CameraManager.GetInstance._TriggerShakeCamera(0.9f);
+            CameraManager._GetInstance._TriggerShakeCamera(0.9f);
             damageTaker._HealthSystem._DefenseData._CurrentHealth -= damage;
             _HitReactionTriggered(character);
             _ShowDamageText(damage);
@@ -195,7 +195,7 @@ namespace IndieGameAttackSystem
 
             hurtSoundPlayed = true;
             AudioProgress progress = character.GetComponent<AudioProgress>();
-            hurtSource = AudioManager.GetInstance._GetAudioSource(progress, _EAudioType.HURT);
+            hurtSource = AudioManager._GetInstance._GetAudioSource(progress, _EAudioType.HURT);
             AudioClip clip = progress._GetClip(_EAudioType.HURT);
 
             if (null == clip)
@@ -207,10 +207,11 @@ namespace IndieGameAttackSystem
             hurtSource.Play();
         }
 
+        //TODO: this works fine; however this should be include in pooling system
         private void _ShowDamageText(int damage)//it show`s the damage of the attacker
         {
             //GameObject gameObject
-            GameObject obj = GameManager.GetInstance._GetGameUI()._GetDamageTextRootParent();
+            GameObject obj = GameManager._GetInstance._GetGameUI()._GetDamageTextRootParent();
             CharacterCanvasContainer characterCanvasContainer = character.GetComponentInChildren<CharacterCanvasContainer>();
             obj.transform.parent = characterCanvasContainer.transform;
             obj.transform.localPosition = Vector3.zero;

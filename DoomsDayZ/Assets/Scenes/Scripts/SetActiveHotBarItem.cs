@@ -18,7 +18,7 @@ namespace IndieGameAnimationStateData
             isAnimateTranstion = false;
             if (null == hotBar)
             {
-                hotBar = GameManager.GetInstance._GetItemHotbarContainer();
+                hotBar = GameManager._GetInstance._GetItemHotbarContainer();
             }
         }
 

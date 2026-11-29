@@ -17,7 +17,7 @@ namespace IndieGameUISystem
             if (!_Items.Contains(obj))
             {
                 _Items.Add(obj);
-                GameManager.GetInstance._GetItemHotbarContainer()._SetItemHeld(obj);//set item hotbar visible
+                GameManager._GetInstance._GetItemHotbarContainer()._SetItemHeld(obj);//set item hotbar visible
             }
         }
 
@@ -31,7 +31,7 @@ namespace IndieGameUISystem
                 }
             }
 
-            GameManager.GetInstance._GetItemHotbarContainer()._UpdateSlotContainer(item);
+            GameManager._GetInstance._GetItemHotbarContainer()._UpdateSlotContainer(item);
         }
 
         public GameObject _GetItemByWeapon(GameObject obj)

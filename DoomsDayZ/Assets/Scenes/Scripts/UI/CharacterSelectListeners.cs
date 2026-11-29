@@ -18,20 +18,20 @@ namespace IndieGameGameControllerSystem
 
         public void _Characters()
         {
-            GameController gameController = GameManager.GetInstance._GetGameController();
+            GameController gameController = GameManager._GetInstance._GetGameController();
             GameControllerData gameControllerData = gameController._GameControllerData;
 
             if (null == gameController._Character)
             {
-                gameController._Character = CharacterManager.GetInstance._GetRandomCharacter;
-                gameControllerData._CharacterIndex = CharacterManager.GetInstance._GetIndexByCharacter(gameController._Character);
+                gameController._Character = CharacterManager._GetInstance._GetRandomCharacter;
+                gameControllerData._CharacterIndex = CharacterManager._GetInstance._GetIndexByCharacter(gameController._Character);
                 gameControllerData._CharacterName = gameController._Character.name;
                 gameControllerData._CharacterAllyType = gameController._Character._AllyType;
                 gameControllerData._CharacterCameraNameType = gameController._Character._CharacterNameType;
             }
 
             setCharacterDetails(gameController._Character);
-            CameraManager.GetInstance._SelectedCharacters(gameController._Character._CharacterNameType);
+            CameraManager._GetInstance._SelectedCharacters(gameController._Character._CharacterNameType);
         }
 
         private void setCharacterDetails(Character character)

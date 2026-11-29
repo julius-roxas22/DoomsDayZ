@@ -18,7 +18,7 @@ namespace IndieGameGameControllerSystem
 
         public Character _GetCharacterIndexOf(int indexOf)
         {
-            List<Character> characters = CharacterManager.GetInstance._Characters;
+            List<Character> characters = CharacterManager._GetInstance._Characters;
             if (null != characters && characters.Count > 1)
             {
                 return characters[indexOf];

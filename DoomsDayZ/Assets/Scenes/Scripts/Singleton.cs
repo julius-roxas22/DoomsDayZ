@@ -7,7 +7,7 @@ namespace IndieGameManagersSystem
     public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
     {
         private static T instance;
-        public static T GetInstance
+        public static T _GetInstance
         {
             get
             {

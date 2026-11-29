@@ -4,7 +4,7 @@ using UnityEngine;
 using IndieGameManagersSystem;
 using IndieGameCharacterControllerSystem;
 
-namespace IndieGameAttackSystem
+namespace IndieGameUISystem
 {
     public class PoolObject : MonoBehaviour
     {

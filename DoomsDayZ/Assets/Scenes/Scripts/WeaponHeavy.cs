@@ -81,7 +81,7 @@ namespace IndieGameInventorySystem
         {
             if (null == source)
             {
-                source = AudioManager.GetInstance._GetAudioSource(audioProgress, _EAudioType.ROCK_TO_GROUND_IMPACT);
+                source = AudioManager._GetInstance._GetAudioSource(audioProgress, _EAudioType.ROCK_TO_GROUND_IMPACT);
                 AudioClip clip = audioProgress._GetClip(_EAudioType.ROCK_TO_GROUND_IMPACT);
                 //source.clip = clip;
                 //source.Play();
@@ -105,7 +105,7 @@ namespace IndieGameInventorySystem
 
             if (distanceAOE(areaOnEffect * 8f))
             {
-                CameraManager.GetInstance._TriggerShakeCamera(0.9f);
+                CameraManager._GetInstance._TriggerShakeCamera(0.9f);
             }
 
             _IsThrowing = false;

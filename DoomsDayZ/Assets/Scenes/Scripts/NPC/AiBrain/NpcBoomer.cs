@@ -101,7 +101,7 @@ namespace IndieGameNpcSystem
             if (null == source)//explotion sound effect
             {
                 AudioProgress progress = selfController.GetComponent<AudioProgress>();
-                source = AudioManager.GetInstance._GetAudioSource(progress, _EAudioType.DIE);
+                source = AudioManager._GetInstance._GetAudioSource(progress, _EAudioType.DIE);
                 source.PlayOneShot(progress._GetClip(_EAudioType.DIE));
             }
 

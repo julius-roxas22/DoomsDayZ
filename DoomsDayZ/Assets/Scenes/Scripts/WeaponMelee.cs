@@ -51,7 +51,7 @@ namespace IndieGameInventorySystem
                     _RigidBody.AddForce(_MoveDirection * reachedEndDistanceForce);
                 }
 
-                throwSource = AudioManager.GetInstance._GetAudioSource(progress, _EAudioType.THROW);
+                throwSource = AudioManager._GetInstance._GetAudioSource(progress, _EAudioType.THROW);
                 throwSource.clip = progress._GetClip(_EAudioType.THROW);
                 throwSource.pitch = 2.5f; // how fast the sound effect
                 throwSource.loop = true;
@@ -137,7 +137,7 @@ namespace IndieGameInventorySystem
             ownerTriggered._DamageDetector._TakeDamage(new Vector3(_XForce, _YForce, _ZForce), _Attacker, col, throwDamage);
 
             //put the audio source here
-            collidedSource = AudioManager.GetInstance._GetAudioSource(progress, _EAudioType.COLLIDE);
+            collidedSource = AudioManager._GetInstance._GetAudioSource(progress, _EAudioType.COLLIDE);
             collidedSource.clip = progress._GetClip(_EAudioType.COLLIDE);
             if (!collidedSource.isPlaying)
             {

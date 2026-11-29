@@ -98,9 +98,9 @@ namespace IndieGameNpcSystem
             targetLocked();
             takeDamageDetected(); // agent will stop for a while once he take damage and other fail safe
 
-            if (null != GameManager.GetInstance._GetGameUI())
+            if (null != GameManager._GetInstance._GetGameUI())
             {
-                GameManager.GetInstance._GetGameUI()._UpdatePlayerHealthBar(selfController);//update healthbar npc
+                GameManager._GetInstance._GetGameUI()._UpdatePlayerHealthBar(selfController);//update healthbar npc
             }
         }
 

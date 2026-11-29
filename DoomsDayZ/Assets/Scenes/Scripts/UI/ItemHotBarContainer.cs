@@ -22,7 +22,7 @@ namespace IndieGameUISystem
         {
             if (null == playerVault)
             {
-                playerVault = GameManager.GetInstance._GetPlayerVault();
+                playerVault = GameManager._GetInstance._GetPlayerVault();
             }
         }
 

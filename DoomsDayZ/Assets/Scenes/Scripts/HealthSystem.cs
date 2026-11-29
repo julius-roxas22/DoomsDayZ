@@ -100,7 +100,7 @@ namespace IndieGameHealthSystem
 
             if (!Mathf.Approximately(prevStamina, healthSystem._DefenseData._CurrentStamina))
             {
-                GameManager.GetInstance._GetGameUI()._UpdatePlayerStaminaBar();
+                GameManager._GetInstance._GetGameUI()._UpdatePlayerStaminaBar();
             }
         }
 
@@ -121,7 +121,7 @@ namespace IndieGameHealthSystem
 
             if (!Mathf.Approximately(prevHealth, healthSystem._DefenseData._CurrentHealth))
             {
-                GameManager.GetInstance._GetGameUI()._UpdatePlayerHealthBar(character);
+                GameManager._GetInstance._GetGameUI()._UpdatePlayerHealthBar(character);
             }
         }
 
@@ -133,7 +133,7 @@ namespace IndieGameHealthSystem
             {
                 // float weaponHandling = WeaponManager.GetInstance._GetWeaponList(character)[0].GetComponent<WeaponMelee>()._WeaponMeleeData._WeaponHandling;
 
-                float weaponHandling = GameManager.GetInstance._GetPlayerVault()
+                float weaponHandling = GameManager._GetInstance._GetPlayerVault()
                     ._GetItemByWeapon(character._WeaponOnHand)
                     .GetComponent<WeaponMelee>()
                     ._WeaponMeleeData._WeaponHandling;
