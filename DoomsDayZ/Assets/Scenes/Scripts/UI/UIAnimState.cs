@@ -28,8 +28,8 @@ namespace IndieGameAnimationStateData
                 if (poolType == _EPoolType.CharacterCanvasTextRootUI)
                 {
                     PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
-                    CharacterCanvasContainer characterCanvasContainer = animator.GetComponent<CharacterCanvasContainer>();
-                    PoolObjectManager._GetInstance._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);//null reference?
+                    CharacterCanvasContainer characterCanvasContainer = animator.GetComponentInParent<CharacterCanvasContainer>();
+                    PoolObjectManager._GetInstance._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
                 }
                 else if (poolType == _EPoolType.BottomTextUI)
                 {
@@ -49,7 +49,7 @@ namespace IndieGameAnimationStateData
                     if (poolType == _EPoolType.CharacterCanvasTextRootUI)
                     {
                         PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
-                        CharacterCanvasContainer characterCanvasContainer = animator.GetComponent<CharacterCanvasContainer>();
+                        CharacterCanvasContainer characterCanvasContainer = animator.GetComponentInParent<CharacterCanvasContainer>();
                         PoolObjectManager._GetInstance._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
                     }
                     else if (poolType == _EPoolType.BottomTextUI)
