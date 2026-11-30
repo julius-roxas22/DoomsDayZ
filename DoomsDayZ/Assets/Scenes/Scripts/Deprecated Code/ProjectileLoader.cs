@@ -9,7 +9,7 @@ namespace IndieGameAttackSystem
     [System.Obsolete("Deprecated code!", true)]
     public class ProjectileLoader : MonoBehaviour
     {
-        public static PoolObject _InstantitiatePoolPrefab(_EProjectileType procType)
+        public static PoolObject _InstantitiatePoolPrefab(_EPoolType procType)
         {
             GameObject obj = Instantiate(Resources.Load(procType.ToString(), typeof(GameObject))) as GameObject;
             return obj.GetComponent<PoolObject>();

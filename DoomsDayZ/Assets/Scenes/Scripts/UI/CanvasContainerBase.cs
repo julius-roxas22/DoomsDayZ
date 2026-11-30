@@ -23,7 +23,6 @@ namespace IndieGameUISystem
             {
                 GameManager._GetInstance._GetGameUI()._AddDicCanvasContainer(this);
             }
-            //Time.timeScale = 0.2f;
         }
 
         protected virtual void Update()

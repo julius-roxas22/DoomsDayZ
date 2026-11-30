@@ -245,9 +245,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6552478179852517164}
+  - component: {fileID: -9134100009988362946}
   - component: {fileID: 4396825591256307773}
   m_Layer: 9
-  m_Name: DamageTextRootParent
+  m_Name: CharacterCanvasTextRootUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -269,6 +270,19 @@ Transform:
   - {fileID: 1419612280455694180}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-9134100009988362946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6415117400446514318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e08a7df9a83163e4e94a29e27a6e2b84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _PoolType: 3
 --- !u!95 &4396825591256307773
 Animator:
   serializedVersion: 5

@@ -9,6 +9,7 @@ using IndieGameNpcSystem;
 using IndieGameHealthSystem;
 using IndieGameInventorySystem;
 using IndieGameAttackSystem;
+using IndieGameUISystem;
 
 //add another weapon with blade
 //character should be move a bit backwards if taking damage?
@@ -42,6 +43,7 @@ namespace IndieGameCharacterControllerSystem
         public Vector3 _MoveDirection = new Vector3();
         public NpcBase _NPCBase;//basic npc setup
         public DamageDetector _DamageDetector;
+        public CharacterCanvasContainer _CharacterCanvasContainer;
 
         [Space(17)]
         [Header("Secondary Controller")]
@@ -68,6 +70,7 @@ namespace IndieGameCharacterControllerSystem
             _VicinityDetector = GetComponentInChildren<VicinityDetector>();
             _NPCBase = GetComponentInChildren<NpcBase>();
             _DamageDetector = GetComponent<DamageDetector>();
+            _CharacterCanvasContainer = GetComponentInChildren<CharacterCanvasContainer>();
 
             _HealthSystem = GetComponent<HealthSystem>();
             CharacterManager._GetInstance._AddCharacterList(this);

@@ -12,8 +12,9 @@ namespace IndieGameAnimationStateData
     {
         [SerializeField] private bool disableOnStart;
         [SerializeField] private bool disableOnUpdate; // if this is true you should have to assign the specific timing value
-        [SerializeField] private bool disableOnExit;
+                                                       //  [SerializeField] private bool disableOnExit;
 
+        [SerializeField] private _EPoolType poolType;
         [Space(17)]
         [Header("OnUpdate timing to be disabled")]
         [Range(0f, .9f)]
@@ -24,8 +25,17 @@ namespace IndieGameAnimationStateData
         {
             if (disableOnStart)
             {
-                PoolObject pool = animator.GetComponentInParent<PoolObject>();
-                PoolObjectManager._GetInstance._ReturnPool(pool);
+                if (poolType == _EPoolType.CharacterCanvasTextRootUI)
+                {
+                    PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
+                    CharacterCanvasContainer characterCanvasContainer = animator.GetComponent<CharacterCanvasContainer>();
+                    PoolObjectManager._GetInstance._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);//null reference?
+                }
+                else if (poolType == _EPoolType.BottomTextUI)
+                {
+                    PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
+                    PoolObjectManager._GetInstance._ReturnPool(poolObject);
+                }
             }
             isAnimated = false;
         }
@@ -36,8 +46,17 @@ namespace IndieGameAnimationStateData
             {
                 if (stateInfo.normalizedTime >= timing && !isAnimated)
                 {
-                    PoolObject pool = animator.GetComponentInParent<PoolObject>();
-                    PoolObjectManager._GetInstance._ReturnPool(pool);
+                    if (poolType == _EPoolType.CharacterCanvasTextRootUI)
+                    {
+                        PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
+                        CharacterCanvasContainer characterCanvasContainer = animator.GetComponent<CharacterCanvasContainer>();
+                        PoolObjectManager._GetInstance._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
+                    }
+                    else if (poolType == _EPoolType.BottomTextUI)
+                    {
+                        PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
+                        PoolObjectManager._GetInstance._ReturnPool(poolObject);
+                    }
                     isAnimated = true;
                 }
             }

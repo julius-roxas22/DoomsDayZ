@@ -69,19 +69,20 @@ namespace IndieGameUISystem
 
         public void _ShowBottomTextUI()
         {
-            GameObject obj = PoolObjectManager._GetInstance._GetProjectile(1, _EProjectileType.BottomTextUI);
+            GameObject obj = PoolObjectManager._GetInstance._GetPoolObject(1, _EPoolType.BottomTextUI);
             if (null != obj)
             {
                 obj.transform.SetParent(bottomUIContainerRectTransform);
-                obj.transform.localPosition = Vector3.zero;
-                obj.transform.localRotation = Quaternion.identity;
+                obj.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                //obj.transform.localPosition = Vector3.zero;
+                //obj.transform.localRotation = Quaternion.identity;
             }
         }
 
-        public GameObject _GetDamageTextRootParent()
-        {
-            return Instantiate(Resources.Load<GameObject>("DamageTextRootParent"));
-        }
+        //public GameObject _GetDamageTextRootParent()
+        //{
+        //    return Instantiate(Resources.Load<GameObject>("DamageTextRootParent"));
+        //}
 
         private void setCharacterHealthBar()
         {

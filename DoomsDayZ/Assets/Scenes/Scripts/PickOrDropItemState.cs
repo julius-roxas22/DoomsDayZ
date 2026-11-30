@@ -60,15 +60,7 @@ namespace IndieGameAnimationStateData
 
             if (GameManager._GetInstance._GetItemHotbarContainer()._IsItemSlotIsFull)
             {
-                //TODO:: add some pool object maximum instantiate at least three or one
-                //TODO:: i dont want to instantiate every time press the key with item slot is full. it can cause the dropping frame rate
-                //GameObject obj = PoolProjectileManager._GetInstance._GetProjectile(character, _EProjectileType.BottomTextUI);
-                //obj.transform.parent = gameUI._BottomTextContainerObject.GetComponent<RectTransform>().transform;
-                //obj.transform.localPosition = Vector3.zero;
-                //obj.transform.localRotation = Quaternion.identity;
-                //Destroy(obj, 2f);
                 gameUI._ShowBottomTextUI();
-                Debug.Log("Item slot is full");
                 return;
             }
 

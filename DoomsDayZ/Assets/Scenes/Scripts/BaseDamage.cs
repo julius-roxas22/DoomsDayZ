@@ -14,7 +14,7 @@ namespace IndieGameAnimationStateData
     public class BaseDamage : BaseStateData
     {
         [Header("Basic Setup")]
-        public _EProjectileType _ProjectileType; // just to initiate specific pool object prefab
+        public _EPoolType _ProjectileType; // just to initiate specific pool object prefab
         public float _StartTime;
         public float _EndTime;
         public bool _MustCollide;
@@ -57,7 +57,7 @@ namespace IndieGameAnimationStateData
 
             if (!_DicCurrentAttack.TryGetValue(character, out AttackInfo info))//check if there is already current attack of a single character
             {
-                GameObject obj = PoolObjectManager._GetInstance._GetProjectile(character, _ProjectileType);
+                GameObject obj = PoolObjectManager._GetInstance._GetPoolObject(character, _ProjectileType);
                 info = obj.GetComponent<AttackInfo>();
                 info._ResetAttack(this, character);
                 _DicCurrentAttack[character] = info;
