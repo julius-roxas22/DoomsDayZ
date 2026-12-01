@@ -7080,7 +7080,7 @@ PrefabInstance:
     - target: {fileID: 4050626672762808640, guid: 5fa99c762bc377149b5459cbe591e865,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -11.78
+      value: -3.47
       objectReference: {fileID: 0}
     - target: {fileID: 4050626672762808640, guid: 5fa99c762bc377149b5459cbe591e865,
         type: 3}
@@ -7090,7 +7090,7 @@ PrefabInstance:
     - target: {fileID: 4050626672762808640, guid: 5fa99c762bc377149b5459cbe591e865,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -14.55
+      value: -15.33
       objectReference: {fileID: 0}
     - target: {fileID: 4050626672762808640, guid: 5fa99c762bc377149b5459cbe591e865,
         type: 3}
@@ -9399,6 +9399,7 @@ GameObject:
   - component: {fileID: 1915425938}
   - component: {fileID: 1915425937}
   - component: {fileID: 1915425936}
+  - component: {fileID: 1915425940}
   m_Layer: 0
   m_Name: Meteor
   m_TagString: Untagged
@@ -9493,6 +9494,20 @@ Transform:
   - {fileID: 2055669099}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1915425940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915425935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2eae668ac316d7340bde2d9416ec62c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damageTakers: []
+  radius: 1.13
 --- !u!1 &1915866163
 GameObject:
   m_ObjectHideFlags: 0

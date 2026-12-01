@@ -75,17 +75,36 @@ namespace IndieGameManagersSystem
         private Dictionary<Character, Dictionary<_EPoolType, Queue<GameObject>>> dicPoolObjects = new Dictionary<Character, Dictionary<_EPoolType, Queue<GameObject>>>();
         private Dictionary<_EPoolType, Queue<GameObject>> dicBottomUITextPoolObjects = new Dictionary<_EPoolType, Queue<GameObject>>(); //simple pool object
 
-        private void setUpPoolObjects(Character character, _EPoolType poolType)
+        private void setUpPoolObjects(Character character, _EPoolType poolType, int maxCountPoolObject)
         {
-            if (!dicPoolObjects.ContainsKey(character))
+
+            if (!dicPoolObjects.TryGetValue(character, out Dictionary<_EPoolType, Queue<GameObject>> dicPoolType))
             {
-                dicPoolObjects[character] = new Dictionary<_EPoolType, Queue<GameObject>>();
+                dicPoolType = new Dictionary<_EPoolType, Queue<GameObject>>();
+                dicPoolObjects[character] = dicPoolType;
             }
 
-            if (!dicPoolObjects[character].ContainsKey(poolType))
+            if (!dicPoolType.TryGetValue(poolType, out Queue<GameObject> queueObjects))
             {
-                dicPoolObjects[character][poolType] = new Queue<GameObject>();
+                queueObjects = new Queue<GameObject>();
+                for (int i = 0; i < maxCountPoolObject; i++)
+                {
+                    PoolObject obj = instantiatePoolObject(poolType);
+                    obj.gameObject.SetActive(false);
+                    queueObjects.Enqueue(obj.gameObject);
+                }
+                dicPoolType[poolType] = queueObjects;
             }
+
+            //if (!dicPoolObjects.ContainsKey(character))
+            //{
+            //    dicPoolObjects[character] = new Dictionary<_EPoolType, Queue<GameObject>>();
+            //}
+
+            //if (!dicPoolObjects[character].ContainsKey(poolType))
+            //{
+            //    dicPoolObjects[character][poolType] = new Queue<GameObject>();
+            //}
 
             //_EProjectileType[] arr = Enum.GetValues(typeof(_EProjectileType)) as _EProjectileType[];
 
@@ -98,18 +117,18 @@ namespace IndieGameManagersSystem
             //}
         }
 
-        public GameObject _GetPoolObject(Character character, _EPoolType poolType)
+        public GameObject _GetPoolObject(Character character, _EPoolType poolType, int maxCountObject)
         {
-            setUpPoolObjects(character, poolType);
+            setUpPoolObjects(character, poolType, maxCountObject);
 
             Queue<GameObject> procList = dicPoolObjects[character][poolType];
 
-            if (procList.Count == 0)
-            {
-                GameObject obj = instantiatePoolObject(poolType).gameObject;
-                procList.Enqueue(obj);
-                obj.SetActive(false);
-            }
+            //if (procList.Count == 0)
+            //{
+            //    GameObject obj = instantiatePoolObject(poolType).gameObject;
+            //    procList.Enqueue(obj);
+            //    obj.SetActive(false);
+            //}
 
             if (procList.Count > 0)
             {
@@ -120,31 +139,33 @@ namespace IndieGameManagersSystem
             return null;
         }
 
+        #region old code of getting pool object
         //damage text ui pooling system
-        public GameObject _GetPoolObject(Character character, _EPoolType poolType, int maxPoolCount)
-        {
-            setUpPoolObjects(character, poolType);
+        //public GameObject _GetPoolObject(Character character, _EPoolType poolType, int maxPoolCount)// there is a problem here
+        //{
+        //    setUpPoolObjects(character, poolType, maxPoolCount);
 
-            Queue<GameObject> procList = dicPoolObjects[character][poolType];
+        //    Queue<GameObject> procList = dicPoolObjects[character][poolType];
 
-            if (procList.Count == 0)
-            {
-                for (int i = 0; i < maxPoolCount; i++)
-                {
-                    GameObject obj = instantiatePoolObject(poolType).gameObject;
-                    procList.Enqueue(obj);
-                    obj.SetActive(false);
-                }
-            }
+        //    if (procList.Count == 0)
+        //    {
+        //        for (int i = 0; i < maxPoolCount; i++)
+        //        {
+        //            GameObject obj = instantiatePoolObject(poolType).gameObject;
+        //            procList.Enqueue(obj);
+        //            obj.SetActive(false);
+        //        }
+        //    }
 
-            if (procList.Count > 0)
-            {
-                GameObject obj = procList.Dequeue();
-                obj.SetActive(true);
-                return obj;
-            }
-            return null;
-        }
+        //    if (procList.Count > 0)
+        //    {
+        //        GameObject obj = procList.Dequeue();
+        //        obj.SetActive(true);
+        //        return obj;
+        //    }
+        //    return null;
+        //}
+        #endregion
 
         private void setUpBottomUITextPoolObjects(_EPoolType poolType, int maxCountObject)
         {
@@ -198,7 +219,6 @@ namespace IndieGameManagersSystem
         {
             dicPoolObjects[owner][poolObj._PoolType].Enqueue(poolObj.gameObject);
             poolObj.gameObject.SetActive(false);
-
         }
 
         private PoolObject instantiatePoolObject(_EPoolType procType)

@@ -94,6 +94,8 @@ namespace IndieGameCharacterControllerSystem
                 col.gameObject.layer = LayerMask.NameToLayer("DeadBody");
             }
 
+            deathSoundEffect(); //death sound effect method
+
             if (null == _Attacker)
             {
                 return;
@@ -135,8 +137,6 @@ namespace IndieGameCharacterControllerSystem
                 weaponCollider.gameObject.layer = LayerMask.NameToLayer("Weapon");
                 _RagdollParts.RemoveAt(_RagdollParts.Count - 1);
             }
-
-            deathSoundEffect(); //death sound effect method
         }
 
         private void deathSoundEffect()

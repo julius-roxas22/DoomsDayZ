@@ -29,9 +29,34 @@ public class Meteor : MonoBehaviour
             }
         }
 
-        foreach(Character c in current)
+        foreach (Character c in current)
         {
-
+            if (!damageTakers.Contains(c))
+            {
+                damageTakers.Add(c);
+            }
         }
+
+        if (damageTakers.Count > 0)
+        {
+            takeDamage();
+        }
+
+        damageTakers.RemoveAll(e => !current.Contains(e));
+
+    }
+
+    private void takeDamage()
+    {
+        foreach (Character c in damageTakers)
+        {
+            c._DamageDetector._TakeDamage(c, Random.Range(1, 3));
+        }
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, radius);
     }
 }

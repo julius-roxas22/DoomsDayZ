@@ -57,7 +57,7 @@ namespace IndieGameAnimationStateData
 
             if (!_DicCurrentAttack.TryGetValue(character, out AttackInfo info))//check if there is already current attack of a single character
             {
-                GameObject obj = PoolObjectManager._GetInstance._GetPoolObject(character, _ProjectileType);
+                GameObject obj = PoolObjectManager._GetInstance._GetPoolObject(character, _ProjectileType, 1);
                 info = obj.GetComponent<AttackInfo>();
                 info._ResetAttack(this, character);
                 _DicCurrentAttack[character] = info;
