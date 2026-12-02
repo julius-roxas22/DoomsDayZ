@@ -39,7 +39,7 @@ namespace IndieGameNpcSystem
 
         [HideInInspector] public bool detectedAlly; // check if something touches other ally 
 
-        private float time = 0f;
+        private float patrolTime = 0f;
 
         [Space(17)]
         [Header("AI Details")]
@@ -212,10 +212,10 @@ namespace IndieGameNpcSystem
             {
                 if (enablePatrolling)
                 {
-                    time += Time.deltaTime;
-                    if (time >= idleTime)
+                    patrolTime += Time.deltaTime;
+                    if (patrolTime >= idleTime)
                     {
-                        time = 0;
+                        patrolTime = 0;
                         return true;
                     }
                 }

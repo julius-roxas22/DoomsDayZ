@@ -134,7 +134,15 @@ namespace IndieGameInventorySystem
             isCollided = true;
             _IsThrowing = false;
             throwDamage = Random.Range(_WeaponMeleeData._Damage, _WeaponMeleeData._Damage + 20);
-            ownerTriggered._DamageDetector._TakeDamage(new Vector3(_XForce, _YForce, _ZForce), _Attacker, col, throwDamage);
+            TriggerDetector triggerPart = col.GetComponent<TriggerDetector>();
+            if (null != triggerPart)
+            {
+                ownerTriggered._DamageDetector._TakeDamage(
+                    new Vector3(_XForce, _YForce, _ZForce),
+                    _Attacker,
+                    triggerPart,
+                    throwDamage);
+            }
 
             //put the audio source here
             collidedSource = AudioManager._GetInstance._GetAudioSource(progress, _EAudioType.COLLIDE);

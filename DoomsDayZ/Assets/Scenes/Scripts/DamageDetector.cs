@@ -119,7 +119,10 @@ namespace IndieGameAttackSystem
                         if (col.name.Contains(part))
                         {
                             character._CharacterRagdoll._Attacker = info._Attacker;
-                            character._CharacterRagdoll._DirectionDamageImpact = new Vector3(info._BaseDamageType._XForce, info._BaseDamageType._YForce, info._BaseDamageType._ZForce);
+                            character._CharacterRagdoll._DirectionDamageImpact =
+                                new Vector3(info._BaseDamageType._XForce,
+                                info._BaseDamageType._YForce,
+                                info._BaseDamageType._ZForce);
                             character._CharacterRagdoll._TriggerPart = trigger;
                             character._CharacterRagdoll._IsBodyPartHit = true;
                             return true;
@@ -143,46 +146,65 @@ namespace IndieGameAttackSystem
 
             character._HealthSystem._DefenseData._CurrentHealth -= info._Damage;
             _HitReactionTriggered(character);
-            _ShowDamageText(info._Damage);
+            //_ShowDamageText(info._Damage);
+            GameManager._GetInstance._GetGameUI()._CharacterCanvasDamageText(character, info._Damage.ToString());
             character._CharacterRagdoll._RagdollChecker(character);
         }
 
         //boomer explode damage
-        public void _TakeDamage(Character damageTaker, int damage)
+        public void _TakeDamage(/*Character damageTaker,*/ int damage)
         {
             //just simply decrease the current health
             //check if can turn on the ragdoll wizzard
             //check if there is a hit reaction activated
             //shake the camera within range
             CameraManager._GetInstance._TriggerShakeCamera(0.9f);
-            damageTaker._HealthSystem._DefenseData._CurrentHealth -= damage;
+            character._HealthSystem._DefenseData._CurrentHealth -= damage;
             _HitReactionTriggered(character);
-            _ShowDamageText(damage);
-            character._CharacterRagdoll._RagdollChecker(damageTaker);
+            // _ShowDamageText(damage);
+            GameManager._GetInstance._GetGameUI()._CharacterCanvasDamageText(character, damage.ToString());
+            character._CharacterRagdoll._RagdollChecker(character);
+        }
+
+        //this is for gameobject does have dps or damage per second
+        public void _TakeDamage(float damage)
+        {
+            character._HealthSystem._DefenseData._CurrentHealth -= damage;
+            GameManager._GetInstance._GetGameUI()._CharacterCanvasDamageText(character, "...");
+            character._CharacterRagdoll._RagdollChecker(character);
         }
 
         //weapon heavy and throwable melee weapon damage
-        public void _TakeDamage(Vector3 damageImpactDirection, Character attacker, Collider collidedObject, int damage)
+        public void _TakeDamage(Vector3 damageImpactDirection, Character attacker, TriggerDetector triggerPart, int damage)
         {
-            Character damageTaker = collidedObject.transform.root.GetComponent<Character>();
-            Collider col = damageTaker._CharacterRagdoll._GetCollidedPart(collidedObject);
+            //direction of the target when die
+            //Debug.Log("Weapon melee and weapon heavy damage");
+            character._CharacterRagdoll._Attacker = attacker;
+            character._CharacterRagdoll._DirectionDamageImpact = damageImpactDirection;
+            character._CharacterRagdoll._TriggerPart = triggerPart;
+            character._HealthSystem._DefenseData._CurrentHealth -= damage;
+            GameManager._GetInstance._GetGameUI()._CharacterCanvasDamageText(character, damage.ToString());
+            character._CharacterRagdoll._RagdollChecker(character);
 
-            if (null != damageTaker._CharacterRagdoll)
-            {
-                damageTaker._CharacterRagdoll._Attacker = attacker;
-                damageTaker._CharacterRagdoll._DirectionDamageImpact = damageImpactDirection;
-                damageTaker._CharacterRagdoll._TriggerPart = col.GetComponent<TriggerDetector>();
-            }
+            //Character damageTaker = collidedObject.transform.root.GetComponent<Character>();
+            //Collider col = damageTaker._CharacterRagdoll._GetCollidedPart(collidedObject);
 
-            if (null != damageTaker._DamageDetector)
-            {
-                IndieGameHealthSystem.HealthSystem healthSystem = damageTaker._HealthSystem;
-                healthSystem._DefenseData._CurrentHealth -= damage;
-                _ShowDamageText(damage);
-                character._CharacterRagdoll._RagdollChecker(damageTaker);
-            }
+            //if (null != damageTaker._CharacterRagdoll)
+            //{
+            //    damageTaker._CharacterRagdoll._Attacker = attacker;
+            //    damageTaker._CharacterRagdoll._DirectionDamageImpact = damageImpactDirection;
+            //    damageTaker._CharacterRagdoll._TriggerPart = col.GetComponent<TriggerDetector>();
+            //}
 
-            _HitReactionTriggered(damageTaker);//hit reaction when it take damage
+            //if (null != damageTaker._DamageDetector)
+            //{
+            //    IndieGameHealthSystem.HealthSystem healthSystem = damageTaker._HealthSystem;
+            //    healthSystem._DefenseData._CurrentHealth -= damage;
+            //    GameManager._GetInstance._GetGameUI()._CharacterCanvasDamageText(character, damage.ToString());
+            //    character._CharacterRagdoll._RagdollChecker(damageTaker);
+            //}
+
+            // _HitReactionTriggered(damageTaker);//hit reaction when it take damage
         }
 
         private void hurtSoundEffect()
@@ -208,24 +230,17 @@ namespace IndieGameAttackSystem
         }
 
         //TODO: this works fine; however this should be include in pooling system
-        private void _ShowDamageText(int damage)//it show`s the damage of the attacker
-        {
-            GameObject obj = PoolObjectManager._GetInstance._GetPoolObject(character, _EPoolType.CharacterCanvasTextRootUI, 3);
-            if (null != obj)
-            {
-                obj.transform.SetParent(character._CharacterCanvasContainer.transform);
-                obj.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-                character._CharacterCanvasContainer._DamageTakenText = obj.GetComponentInChildren<TMP_Text>();
-                character._CharacterCanvasContainer._DamageTakenText.SetText(damage.ToString());
-            }
-            //GameObject obj = GameManager._GetInstance._GetGameUI()._GetDamageTextRootParent();
-            //CharacterCanvasContainer characterCanvasContainer = character.GetComponentInChildren<CharacterCanvasContainer>();
-            //obj.transform.parent = characterCanvasContainer.transform;
-            //obj.transform.localPosition = Vector3.zero;
-            //obj.transform.localRotation = Quaternion.identity;
-            //characterCanvasContainer._DamageTakenText = obj.GetComponentInChildren<TMP_Text>();
-            //characterCanvasContainer._DamageTakenText.SetText(damage.ToString());
-        }
+        //public void _ShowDamageText(int damage)//it show`s the damage of the attacker
+        //{
+        //    GameObject obj = PoolObjectManager._GetInstance._GetPoolObject(character, _EPoolType.CharacterCanvasTextRootUI, 3);
+        //    if (null != obj)
+        //    {
+        //        obj.transform.SetParent(character._CharacterCanvasContainer.transform);
+        //        obj.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+        //        character._CharacterCanvasContainer._DamageTakenText = obj.GetComponentInChildren<TMP_Text>();
+        //        character._CharacterCanvasContainer._DamageTakenText.SetText(damage.ToString());
+        //    }
+        //}
 
         public void _HitReactionTriggered(Character character)
         {

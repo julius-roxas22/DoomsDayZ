@@ -74,8 +74,18 @@ namespace IndieGameUISystem
             {
                 obj.transform.SetParent(bottomUIContainerRectTransform);
                 obj.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-                //obj.transform.localPosition = Vector3.zero;
-                //obj.transform.localRotation = Quaternion.identity;
+            }
+        }
+
+        public void _CharacterCanvasDamageText(Character character, string damageText)
+        {
+            GameObject obj = PoolObjectManager._GetInstance._GetPoolObject(character, _EPoolType.CharacterCanvasTextRootUI, 3);
+            if (null != obj)
+            {
+                obj.transform.SetParent(character._CharacterCanvasContainer.transform);
+                obj.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                character._CharacterCanvasContainer._DamageTakenText = obj.GetComponentInChildren<TMP_Text>();
+                character._CharacterCanvasContainer._DamageTakenText.SetText(damageText);
             }
         }
 

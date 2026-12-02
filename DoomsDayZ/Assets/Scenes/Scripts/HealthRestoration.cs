@@ -10,6 +10,7 @@ namespace IndieGameAnimationStateData
     [CreateAssetMenu(fileName = "New Ability", menuName = "IndieGamePractice/Ability/HealthRestoration")]
     public class HealthRestoration : BaseStateData
     {
+        //TODO:change health restoration to lifesteal
         [SerializeField] private float staminaConsumed;
         public override void OnEnterAnimation(Character character, AnimatorStateInfo stateInfo, Animator animator)
         {

@@ -70,10 +70,14 @@ namespace IndieGameInventorySystem
                     continue;
                 }
 
-                //another issue; when ortiz get take damage from weapon heavy there something horibly wrong in ragdoll parts
                 Vector3 impact = (target.transform.position - transform.position).normalized * impactForce;
-                Collider getCollider = target._CharacterRagdoll._RagdollParts[Random.Range(0, target._CharacterRagdoll._RagdollParts.Count)];
-                target._DamageDetector._TakeDamage(-impact, _Attacker, getCollider, damage);
+                Collider getColliderPart = target._CharacterRagdoll._RagdollParts[Random.Range(0, target._CharacterRagdoll._RagdollParts.Count)];
+                TriggerDetector triggerPart = getColliderPart.GetComponent<TriggerDetector>();
+
+                if (null != triggerPart)
+                {
+                    target._DamageDetector._TakeDamage(-impact, _Attacker, triggerPart, damage);
+                }
             }
         }
 

@@ -129,7 +129,7 @@ namespace IndieGameNpcSystem
 
                 if (null != character._DamageDetector)
                 {
-                    character._DamageDetector._TakeDamage(character, explosionDamage);
+                    character._DamageDetector._TakeDamage(/*character,*/ explosionDamage);
                 }
             }
         }

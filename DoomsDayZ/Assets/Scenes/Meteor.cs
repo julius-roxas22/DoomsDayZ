@@ -9,6 +9,9 @@ public class Meteor : MonoBehaviour
     [SerializeField] private float radius;
 
     // Update is called once per frame
+    [SerializeField] private float fireRateDelay;
+    private float delay = 0;
+
     void Update()
     {
         Collider[] colliders = Physics.OverlapSphere(transform.position, radius);
@@ -37,9 +40,15 @@ public class Meteor : MonoBehaviour
             }
         }
 
+
         if (damageTakers.Count > 0)
         {
-            takeDamage();
+            delay += Time.deltaTime;
+            if (delay >= fireRateDelay)
+            {
+                takeDamage();
+                delay = 0f;
+            }
         }
 
         damageTakers.RemoveAll(e => !current.Contains(e));
@@ -50,7 +59,7 @@ public class Meteor : MonoBehaviour
     {
         foreach (Character c in damageTakers)
         {
-            c._DamageDetector._TakeDamage(c, Random.Range(1, 3));
+            c._DamageDetector._TakeDamage(0.4f);
         }
     }
 
