@@ -12,16 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bff7e7ee37fc30b45ab5f27fc283cfa7, type: 3}
   m_Name: 123OneHandComboBaseDamage_1(OneHand)
   m_EditorClassIdentifier: 
-  _ProjectileType: 0
+  poolType: 0
   _StartTime: 0.45
   _EndTime: 0.83
   _MustCollide: 1
   _WeaponMelee: {fileID: 0}
+  _AttackParts: []
   _XForce: -1000
   _YForce: 0
   _ZForce: 0
   enableDebugMode: 0
-  actionAudioType: 0
-  audioResponseType: 13
   comboStart: 0.2
   comboEnd: 0.8

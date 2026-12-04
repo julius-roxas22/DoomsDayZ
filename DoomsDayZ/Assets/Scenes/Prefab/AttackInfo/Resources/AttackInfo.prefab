@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5504082463175985082}
   - component: {fileID: 5976976132636942157}
-  - component: {fileID: -476173628576668655}
+  - component: {fileID: 2479577128356765100}
   m_Layer: 0
   m_Name: AttackInfo
   m_TagString: Untagged
@@ -50,10 +50,8 @@ MonoBehaviour:
   _MustCollide: 0
   _IsRegisteredAttack: 0
   _AttackParts: []
-  _EProjectileType: 0
-  _DamageToBeDecrease: 0
-  duration: 3
---- !u!114 &-476173628576668655
+  _Damage: 0
+--- !u!114 &2479577128356765100
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -62,8 +60,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5561646198738423646}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e08a7df9a83163e4e94a29e27a6e2b84, type: 3}
+  m_Script: {fileID: 11500000, guid: c3f7853e91ca97844a6bc0d7149e21d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _ProjectileType: 0
-  duration: 3
+  _PoolType: 1

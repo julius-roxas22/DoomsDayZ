@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bff7e7ee37fc30b45ab5f27fc283cfa7, type: 3}
   m_Name: 123OneHandComboBaseDamage_3(OneHand)
   m_EditorClassIdentifier: 
-  _ProjectileType: 0
+  poolType: 0
   _StartTime: 0.35
   _EndTime: 0.58
   _MustCollide: 1
   _WeaponMelee: {fileID: 0}
+  _AttackParts: []
   _XForce: 0
   _YForce: 0
   _ZForce: 1000

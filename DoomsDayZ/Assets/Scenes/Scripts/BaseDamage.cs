@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using IndieGameCharacterControllerSystem;
 using IndieGameAttackSystem;
-using IndieGameManagersSystem;
+using IndieGamePoolingSystem;
 using IndieGameInventorySystem;
 using IndieGameHealthSystem;
 using IndieGameUISystem;
+using IndieGameManagersSystem;
 
 namespace IndieGameAnimationStateData
 {
@@ -14,9 +15,10 @@ namespace IndieGameAnimationStateData
     public class BaseDamage : BaseStateData
     {
         [Header("Basic Setup")]
-        public _EPoolType _ProjectileType; // just to initiate specific pool object prefab
-        public float _StartTime;
-        public float _EndTime;
+        //public _EPoolType _ProjectileType; // just to initiate specific pool object prefab
+        [SerializeField] private _EStandardGameObjectPoolType poolType;
+        [SerializeField] public float _StartTime;
+        [SerializeField] public float _EndTime;
         public bool _MustCollide;
         public WeaponMelee _WeaponMelee;
         public List<string> _AttackParts = new List<string>();//secondary attacker parts when weapon melee is null
@@ -57,7 +59,8 @@ namespace IndieGameAnimationStateData
 
             if (!_DicCurrentAttack.TryGetValue(character, out AttackInfo info))//check if there is already current attack of a single character
             {
-                GameObject obj = PoolObjectManager._GetInstance._GetPoolObject(character, _ProjectileType, 1);
+                //GameObject obj = PoolObjectManager._GetInstance._GetPoolObject(character, _ProjectileType, 1);
+                GameObject obj = StandardGameObjectPoolManager._GetInstance._GetPool(character, poolType , 1);
                 info = obj.GetComponent<AttackInfo>();
                 info._ResetAttack(this, character);
                 _DicCurrentAttack[character] = info;
@@ -119,7 +122,8 @@ namespace IndieGameAnimationStateData
                 if (info._IsRegisteredAttack)
                 {
                     info._IsRegisteredAttack = false;
-                    PoolObjectManager._GetInstance._ReturnPool(character, info.GetComponent<PoolObject>());
+                    //PoolObjectManager._GetInstance._ReturnPool(character, info.GetComponent<PoolObject>());
+                    StandardGameObjectPoolManager._GetInstance._ReturnPool(character, info.GetComponent<StandardGameObjectPoolObject>());
                     AttackManager._GetInstance._CurrentAttacks.Remove(info);
                     _DicCurrentAttack.Remove(character);
                 }
@@ -132,7 +136,8 @@ namespace IndieGameAnimationStateData
             {
                 if (_DicCurrentAttack.ContainsKey(character))
                 {
-                    PoolObjectManager._GetInstance._ReturnPool(character, info.GetComponent<PoolObject>());
+                    //PoolObjectManager._GetInstance._ReturnPool(character, info.GetComponent<PoolObject>());
+                    StandardGameObjectPoolManager._GetInstance._ReturnPool(character, info.GetComponent<StandardGameObjectPoolObject>());
                     AttackManager._GetInstance._CurrentAttacks.Remove(info);
                 }
                 _DicCurrentAttack.Remove(character);

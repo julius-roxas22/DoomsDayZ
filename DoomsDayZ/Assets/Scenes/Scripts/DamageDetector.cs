@@ -185,26 +185,6 @@ namespace IndieGameAttackSystem
             character._HealthSystem._DefenseData._CurrentHealth -= damage;
             GameManager._GetInstance._GetGameUI()._CharacterCanvasDamageText(character, damage.ToString());
             character._CharacterRagdoll._RagdollChecker(character);
-
-            //Character damageTaker = collidedObject.transform.root.GetComponent<Character>();
-            //Collider col = damageTaker._CharacterRagdoll._GetCollidedPart(collidedObject);
-
-            //if (null != damageTaker._CharacterRagdoll)
-            //{
-            //    damageTaker._CharacterRagdoll._Attacker = attacker;
-            //    damageTaker._CharacterRagdoll._DirectionDamageImpact = damageImpactDirection;
-            //    damageTaker._CharacterRagdoll._TriggerPart = col.GetComponent<TriggerDetector>();
-            //}
-
-            //if (null != damageTaker._DamageDetector)
-            //{
-            //    IndieGameHealthSystem.HealthSystem healthSystem = damageTaker._HealthSystem;
-            //    healthSystem._DefenseData._CurrentHealth -= damage;
-            //    GameManager._GetInstance._GetGameUI()._CharacterCanvasDamageText(character, damage.ToString());
-            //    character._CharacterRagdoll._RagdollChecker(damageTaker);
-            //}
-
-            // _HitReactionTriggered(damageTaker);//hit reaction when it take damage
         }
 
         private void hurtSoundEffect()

@@ -5,6 +5,7 @@ using System;
 using IndieGameAttackSystem;
 using IndieGameCharacterControllerSystem;
 using IndieGameUISystem;
+using IndieGamePoolingSystem;
 
 namespace IndieGameManagersSystem
 {
@@ -16,6 +17,8 @@ namespace IndieGameManagersSystem
         CharacterCanvasTextRootUI
     }
 
+    [Obsolete("Deprecated code", true)]
+    //TODO: separate every related pool object to be better structure
     public class PoolObjectManager : Singleton<PoolObjectManager>
     {
         #region old pool system
@@ -72,6 +75,17 @@ namespace IndieGameManagersSystem
         //                      }
         //          }
         //}
+
+        private StandardGameObjectPoolObject standardGameObjectPoolObject;
+
+        public void _GetStandardGameObjectPoolObject(Character character, int maxObject)
+        {
+            if (null == standardGameObjectPoolObject)
+            {
+                standardGameObjectPoolObject = Instantiate(Resources.Load("StandardGameObjectPoolObject", typeof(GameObject)) as GameObject).GetComponent<StandardGameObjectPoolObject>();
+            }
+        }
+
         private Dictionary<Character, Dictionary<_EPoolType, Queue<GameObject>>> dicPoolObjects = new Dictionary<Character, Dictionary<_EPoolType, Queue<GameObject>>>();
         private Dictionary<_EPoolType, Queue<GameObject>> dicBottomUITextPoolObjects = new Dictionary<_EPoolType, Queue<GameObject>>(); //simple pool object
 
@@ -95,26 +109,6 @@ namespace IndieGameManagersSystem
                 }
                 dicPoolType[poolType] = queueObjects;
             }
-
-            //if (!dicPoolObjects.ContainsKey(character))
-            //{
-            //    dicPoolObjects[character] = new Dictionary<_EPoolType, Queue<GameObject>>();
-            //}
-
-            //if (!dicPoolObjects[character].ContainsKey(poolType))
-            //{
-            //    dicPoolObjects[character][poolType] = new Queue<GameObject>();
-            //}
-
-            //_EProjectileType[] arr = Enum.GetValues(typeof(_EProjectileType)) as _EProjectileType[];
-
-            //foreach (_EProjectileType proc in arr)
-            //{
-            //    if (!dicPoolObjects[character].ContainsKey(proc))
-            //    {
-            //        dicPoolObjects[character][proc] = new Queue<GameObject>();
-            //    }
-            //}
         }
 
         public GameObject _GetPoolObject(Character character, _EPoolType poolType, int maxCountObject)
@@ -122,13 +116,6 @@ namespace IndieGameManagersSystem
             setUpPoolObjects(character, poolType, maxCountObject);
 
             Queue<GameObject> procList = dicPoolObjects[character][poolType];
-
-            //if (procList.Count == 0)
-            //{
-            //    GameObject obj = instantiatePoolObject(poolType).gameObject;
-            //    procList.Enqueue(obj);
-            //    obj.SetActive(false);
-            //}
 
             if (procList.Count > 0)
             {
@@ -226,6 +213,7 @@ namespace IndieGameManagersSystem
             GameObject poolGameObject = Instantiate(Resources.Load<GameObject>(procType.ToString()));
             return poolGameObject.GetComponent<PoolObject>();
         }
+
 
     }
 }

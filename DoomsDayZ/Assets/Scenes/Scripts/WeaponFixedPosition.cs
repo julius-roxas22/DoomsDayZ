@@ -34,8 +34,8 @@ namespace IndieGameAnimationStateData
             //add it into the weapon manager to handle it specific character with weapon list
             if (!character._SubController.enabled)
             {
-                character._NPCBase._Weapon = PoolObjectManager._GetInstance._GetPoolObject(character, _EPoolType.Rock , 1);
-                character._NPCBase._Weapon.SetActive(false);
+                //character._NPCBase._Weapon = PoolObjectManager._GetInstance._GetPoolObject(character, _EPoolType.Rock , 1);
+                //character._NPCBase._Weapon.SetActive(false);
                 return;
             }
         }

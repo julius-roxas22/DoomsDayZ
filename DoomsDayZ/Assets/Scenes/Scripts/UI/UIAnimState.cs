@@ -14,7 +14,8 @@ namespace IndieGameAnimationStateData
         [SerializeField] private bool disableOnUpdate; // if this is true you should have to assign the specific timing value
                                                        //  [SerializeField] private bool disableOnExit;
 
-        [SerializeField] private _EPoolType poolType;
+        //[SerializeField] private _EPoolType poolType;
+        [SerializeField] private _EUIElementPoolType poolType;
         [Space(17)]
         [Header("OnUpdate timing to be disabled")]
         [Range(0f, .9f)]
@@ -25,17 +26,17 @@ namespace IndieGameAnimationStateData
         {
             if (disableOnStart)
             {
-                if (poolType == _EPoolType.CharacterCanvasTextRootUI)
-                {
-                    PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
-                    CharacterCanvasContainer characterCanvasContainer = animator.GetComponentInParent<CharacterCanvasContainer>();
-                    PoolObjectManager._GetInstance._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
-                }
-                else if (poolType == _EPoolType.BottomTextUI)
-                {
-                    PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
-                    PoolObjectManager._GetInstance._ReturnPool(poolObject);
-                }
+                //if (poolType == _EUIElementPoolType.CharacterCanvasTextRootUI)
+                //{
+                //    PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
+                //    CharacterCanvasContainer characterCanvasContainer = animator.GetComponentInParent<CharacterCanvasContainer>();
+                //    PoolObjectManager._GetInstance._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
+                //}
+                //else if (poolType == _EUIElementPoolType.BottomTextUI)
+                //{
+                //    PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
+                //    PoolObjectManager._GetInstance._ReturnPool(poolObject);
+                //}
             }
             isAnimated = false;
         }
@@ -44,21 +45,21 @@ namespace IndieGameAnimationStateData
         {
             if (disableOnUpdate)
             {
-                if (stateInfo.normalizedTime >= timing && !isAnimated)
-                {
-                    if (poolType == _EPoolType.CharacterCanvasTextRootUI)
-                    {
-                        PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
-                        CharacterCanvasContainer characterCanvasContainer = animator.GetComponentInParent<CharacterCanvasContainer>();
-                        PoolObjectManager._GetInstance._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
-                    }
-                    else if (poolType == _EPoolType.BottomTextUI)
-                    {
-                        PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
-                        PoolObjectManager._GetInstance._ReturnPool(poolObject);
-                    }
-                    isAnimated = true;
-                }
+                //if (stateInfo.normalizedTime >= timing && !isAnimated)
+                //{
+                //    if (poolType == _EPoolType.CharacterCanvasTextRootUI)
+                //    {
+                //        PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
+                //        CharacterCanvasContainer characterCanvasContainer = animator.GetComponentInParent<CharacterCanvasContainer>();
+                //        PoolObjectManager._GetInstance._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
+                //    }
+                //    else if (poolType == _EPoolType.BottomTextUI)
+                //    {
+                //        PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
+                //        PoolObjectManager._GetInstance._ReturnPool(poolObject);
+                //    }
+                //    isAnimated = true;
+                //}
             }
         }
 
