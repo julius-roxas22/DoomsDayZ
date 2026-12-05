@@ -67,10 +67,9 @@ namespace IndieGameUISystem
             }
         }
 
-        public void _ShowBottomTextUI(Character character)
+        public void _ShowBottomTextUI()
         {
-            //GameObject obj = PoolObjectManager._GetInstance._GetPoolObject(1, _EPoolType.BottomTextUI);
-            GameObject obj = UIElementPoolManager._GetInstance._GetPool(character, _EUIElementPoolType.BottomTextUI, 1);
+            GameObject obj = UIElementPoolManager._GetInstance._GetPoolObject(1, _EUIElementPoolType.BottomTextUI);
             if (null != obj)
             {
                 obj.transform.SetParent(bottomUIContainerRectTransform);
@@ -80,7 +79,6 @@ namespace IndieGameUISystem
 
         public void _CharacterCanvasDamageText(Character character, string damageText)
         {
-            //GameObject obj = PoolObjectManager._GetInstance._GetPoolObject(character, _EPoolType.CharacterCanvasTextRootUI, 3);
             GameObject obj = UIElementPoolManager._GetInstance._GetPool(character, _EUIElementPoolType.CharacterCanvasTextRootUI, 3);
             if (null != obj)
             {

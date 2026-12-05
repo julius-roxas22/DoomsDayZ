@@ -16,6 +16,7 @@ namespace IndieGameManagersSystem
     public class UIElementPoolManager : Singleton<UIElementPoolManager>
     {
         private Dictionary<Character, Dictionary<_EUIElementPoolType, Queue<GameObject>>> poolObjects = new Dictionary<Character, Dictionary<_EUIElementPoolType, Queue<GameObject>>>();
+        private Dictionary<_EUIElementPoolType, Queue<GameObject>> dicBottomUITextPoolObjects = new Dictionary<_EUIElementPoolType, Queue<GameObject>>();
 
         private void _SetupPool(Character character, _EUIElementPoolType poolType, int maxObject)
         {
@@ -38,6 +39,36 @@ namespace IndieGameManagersSystem
             }
         }
 
+        private void setUpBottomUITextPoolObjects(_EUIElementPoolType poolType, int maxCountObject)
+        {
+            if (!dicBottomUITextPoolObjects.TryGetValue(poolType, out Queue<GameObject> pools))
+            {
+                pools = new Queue<GameObject>();
+                for (int i = 0; i < maxCountObject; i++)
+                {
+                    GameObject obj = instantiatePrefab(poolType);
+                    pools.Enqueue(obj);
+                    obj.SetActive(false);
+                }
+                dicBottomUITextPoolObjects[poolType] = pools;
+            }
+        }
+
+        public GameObject _GetPoolObject(int maxCountObject, _EUIElementPoolType poolType)
+        {
+            setUpBottomUITextPoolObjects(poolType, maxCountObject);
+            Queue<GameObject> pools = dicBottomUITextPoolObjects[poolType];
+
+            if (pools.Count > 0)
+            {
+                GameObject currentObj = pools.Dequeue();
+                currentObj.SetActive(true);
+                return currentObj;
+            }
+
+            return null;
+        }
+
         public GameObject _GetPool(Character character, _EUIElementPoolType poolType, int maxObject)
         {
             _SetupPool(character, poolType, maxObject);
@@ -52,6 +83,12 @@ namespace IndieGameManagersSystem
             }
 
             return null;
+        }
+
+        public void _ReturnPool(UIElementPoolObject poolObject)
+        {
+            dicBottomUITextPoolObjects[poolObject._PoolType].Enqueue(poolObject.gameObject);
+            poolObject.gameObject.SetActive(false);
         }
 
         public void _ReturnPool(Character character, UIElementPoolObject poolObject)

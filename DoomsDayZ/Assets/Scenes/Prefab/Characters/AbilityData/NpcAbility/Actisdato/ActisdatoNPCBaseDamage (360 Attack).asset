@@ -12,22 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bff7e7ee37fc30b45ab5f27fc283cfa7, type: 3}
   m_Name: ActisdatoNPCBaseDamage (360 Attack)
   m_EditorClassIdentifier: 
-  _ProjectileType: 0
+  poolType: 1
   _StartTime: 0.27
   _EndTime: 0.5
   _MustCollide: 1
+  _WeaponMelee: {fileID: 0}
   _AttackParts:
   - mixamorig:RightHand
   - mixamorig:RightArm
   - mixamorig:RightForeArm
-  _AudioActionType: 0
-  _AudioResponseType: 0
-  _ZForce: 0
-  _YForce: 3000
   _XForce: 2000
-  _DamageToBeDecrease: 30
+  _YForce: 3000
+  _ZForce: 0
   enableDebugMode: 0
-  actionAudioType: 0
-  audioResponseType: 13
   comboStart: 0
   comboEnd: 0

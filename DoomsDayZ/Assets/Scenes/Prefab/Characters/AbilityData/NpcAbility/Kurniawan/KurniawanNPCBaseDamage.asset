@@ -12,22 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bff7e7ee37fc30b45ab5f27fc283cfa7, type: 3}
   m_Name: KurniawanNPCBaseDamage
   m_EditorClassIdentifier: 
-  _ProjectileType: 0
+  poolType: 1
   _StartTime: 0.3
   _EndTime: 0.534
   _MustCollide: 1
+  _WeaponMelee: {fileID: 0}
   _AttackParts:
   - mixamorig:RightHand
   - mixamorig:RightArm
   - mixamorig:RightForeArm
-  _AudioActionType: 0
-  _AudioResponseType: 0
-  _ZForce: 1000
-  _YForce: 300
   _XForce: 0
-  _DamageToBeDecrease: 11
+  _YForce: 300
+  _ZForce: 1000
   enableDebugMode: 0
-  actionAudioType: 0
-  audioResponseType: 12
   comboStart: 0
   comboEnd: 0

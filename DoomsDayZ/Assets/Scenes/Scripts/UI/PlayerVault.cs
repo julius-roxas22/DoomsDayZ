@@ -67,8 +67,7 @@ namespace IndieGameUISystem
             parentTransform.localPosition = weaponMelee._WeaponMeleeData._Position;
             parentTransform.localRotation = Quaternion.Euler(weaponMelee._WeaponMeleeData._Rotations);
             weaponObject.transform.parent = parentTransform;
-            weaponObject.transform.localPosition = Vector3.zero;
-            weaponObject.transform.localRotation = Quaternion.identity;
+            weaponObject.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
             weaponObject.SetActive(true);
             weaponMelee._ResetWeaponData();
             weaponObject.GetComponent<BoxCollider>().enabled = true;
@@ -86,8 +85,7 @@ namespace IndieGameUISystem
             parentTransform.localPosition = weaponMelee._WeaponMeleeData._Position;
             parentTransform.localRotation = Quaternion.Euler(weaponMelee._WeaponMeleeData._Rotations);
             weaponObject.transform.parent = parentTransform;
-            weaponObject.transform.localPosition = Vector3.zero;
-            weaponObject.transform.localRotation = Quaternion.identity;
+            weaponObject.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
             weaponObject.SetActive(true);
             weaponMelee._ResetWeaponData();
             weaponObject.GetComponent<BoxCollider>().enabled = true;
@@ -100,8 +98,7 @@ namespace IndieGameUISystem
         public void _SetAsChildPosition(GameObject obj)
         {
             obj.transform.parent = transform;
-            obj.transform.localPosition = Vector3.zero;
-            obj.transform.localRotation = Quaternion.identity;
+            obj.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
             obj.GetComponent<BoxCollider>().enabled = false;
             Rigidbody rb = obj.GetComponent<Rigidbody>();
             if (null != rb)

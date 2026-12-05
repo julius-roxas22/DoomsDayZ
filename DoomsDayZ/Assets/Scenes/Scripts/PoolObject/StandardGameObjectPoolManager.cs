@@ -10,6 +10,7 @@ namespace IndieGameManagersSystem
     {
         None,
         AttackInfo,
+        HeavyObject
     }
 
     public class StandardGameObjectPoolManager : Singleton<StandardGameObjectPoolManager>

@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Animations;
 using IndieGameManagersSystem;
 using IndieGameUISystem;
+using IndieGamePoolingSystem;
 
 namespace IndieGameAnimationStateData
 {
@@ -26,17 +27,18 @@ namespace IndieGameAnimationStateData
         {
             if (disableOnStart)
             {
-                //if (poolType == _EUIElementPoolType.CharacterCanvasTextRootUI)
-                //{
-                //    PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
-                //    CharacterCanvasContainer characterCanvasContainer = animator.GetComponentInParent<CharacterCanvasContainer>();
-                //    PoolObjectManager._GetInstance._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
-                //}
-                //else if (poolType == _EUIElementPoolType.BottomTextUI)
-                //{
-                //    PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
-                //    PoolObjectManager._GetInstance._ReturnPool(poolObject);
-                //}
+
+                if (poolType == _EUIElementPoolType.CharacterCanvasTextRootUI)
+                {
+                    UIElementPoolObject poolObject = animator.GetComponent<UIElementPoolObject>();
+                    CharacterCanvasContainer characterCanvasContainer = animator.GetComponentInParent<CharacterCanvasContainer>();
+                    UIElementPoolManager._GetInstance._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
+                }
+                else if (poolType == _EUIElementPoolType.BottomTextUI)
+                {
+                    UIElementPoolObject poolObject = animator.GetComponent<UIElementPoolObject>();
+                    UIElementPoolManager._GetInstance._ReturnPool(poolObject);
+                }
             }
             isAnimated = false;
         }
@@ -45,21 +47,21 @@ namespace IndieGameAnimationStateData
         {
             if (disableOnUpdate)
             {
-                //if (stateInfo.normalizedTime >= timing && !isAnimated)
-                //{
-                //    if (poolType == _EPoolType.CharacterCanvasTextRootUI)
-                //    {
-                //        PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
-                //        CharacterCanvasContainer characterCanvasContainer = animator.GetComponentInParent<CharacterCanvasContainer>();
-                //        PoolObjectManager._GetInstance._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
-                //    }
-                //    else if (poolType == _EPoolType.BottomTextUI)
-                //    {
-                //        PoolObject poolObject = animator.GetComponentInParent<PoolObject>();
-                //        PoolObjectManager._GetInstance._ReturnPool(poolObject);
-                //    }
-                //    isAnimated = true;
-                //}
+                if (stateInfo.normalizedTime >= timing && !isAnimated)
+                {
+                    if (poolType == _EUIElementPoolType.CharacterCanvasTextRootUI)
+                    {
+                        UIElementPoolObject poolObject = animator.GetComponent<UIElementPoolObject>();
+                        CharacterCanvasContainer characterCanvasContainer = animator.GetComponentInParent<CharacterCanvasContainer>();
+                        UIElementPoolManager._GetInstance._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
+                    }
+                    else if (poolType == _EUIElementPoolType.BottomTextUI)
+                    {
+                        UIElementPoolObject poolObject = animator.GetComponentInParent<UIElementPoolObject>();
+                        UIElementPoolManager._GetInstance._ReturnPool(poolObject);
+                    }
+                    isAnimated = true;
+                }
             }
         }
 

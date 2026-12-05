@@ -10,13 +10,13 @@ GameObject:
   m_Component:
   - component: {fileID: 1817277710950525025}
   - component: {fileID: 3662116826429963708}
-  - component: {fileID: 2129959775456674067}
   - component: {fileID: 4283428105600145871}
   - component: {fileID: 1079063097033971807}
   - component: {fileID: 3977120947418584841}
   - component: {fileID: 5858267858611025474}
+  - component: {fileID: 2001880186116907891}
   m_Layer: 7
-  m_Name: Rock
+  m_Name: HeavyObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -65,19 +65,6 @@ MonoBehaviour:
   areaOnEffect: 1.2
   impactForce: 5000
   damage: 50
---- !u!114 &2129959775456674067
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3941602909587945730}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e08a7df9a83163e4e94a29e27a6e2b84, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _PoolType: 1
 --- !u!114 &4283428105600145871
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -163,3 +150,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2001880186116907891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3941602909587945730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3f7853e91ca97844a6bc0d7149e21d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _PoolType: 2

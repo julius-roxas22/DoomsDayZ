@@ -4,6 +4,7 @@ using UnityEngine;
 using IndieGameCharacterControllerSystem;
 using IndieGameManagersSystem;
 using IndieGameAudioSystem;
+using IndieGamePoolingSystem;
 
 namespace IndieGameInventorySystem
 {
@@ -19,11 +20,13 @@ namespace IndieGameInventorySystem
         private Coroutine routine;
         private AudioSource source;
         private AudioProgress audioProgress;
+        private StandardGameObjectPoolObject standardGameObjectPoolObject;
 
         public override void Awake()
         {
             boxCollider = GetComponent<BoxCollider>();
             audioProgress = GetComponent<AudioProgress>();
+            standardGameObjectPoolObject = GetComponent<StandardGameObjectPoolObject>();
         }
 
         public override void Update()
@@ -113,7 +116,10 @@ namespace IndieGameInventorySystem
             }
 
             _IsThrowing = false;
-            Destroy(gameObject);
+            Destroy(GetComponent<Rigidbody>());
+            _RigidBody = null;
+            StandardGameObjectPoolManager._GetInstance._ReturnPool(_Attacker, standardGameObjectPoolObject);
+            //Destroy(gameObject);
         }
 
         public void _TriggeredEnable()

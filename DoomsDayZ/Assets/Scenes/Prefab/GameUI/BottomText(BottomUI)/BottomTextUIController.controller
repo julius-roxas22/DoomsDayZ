@@ -63,7 +63,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   disableOnStart: 0
   disableOnUpdate: 1
-  poolType: 2
+  poolType: 1
   timing: 0.65
 --- !u!91 &9100000
 AnimatorController:
