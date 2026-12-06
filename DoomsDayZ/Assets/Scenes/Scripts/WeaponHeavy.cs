@@ -115,11 +115,14 @@ namespace IndieGameInventorySystem
                 CameraManager._GetInstance._TriggerShakeCamera(0.9f);
             }
 
-            _IsThrowing = false;
-            Destroy(GetComponent<Rigidbody>());
-            _RigidBody = null;
             StandardGameObjectPoolManager._GetInstance._ReturnPool(_Attacker, standardGameObjectPoolObject);
-            //Destroy(gameObject);
+            Destroy(GetComponent<Rigidbody>());
+            _IsThrowing = false;
+            _RigidBody = null;
+            boxCollider.isTrigger = false;
+            _Attacker = null;
+            source = null;
+            hitCharacter.Clear();
         }
 
         public void _TriggeredEnable()
@@ -128,12 +131,10 @@ namespace IndieGameInventorySystem
             {
                 StopCoroutine(routine);
             }
-            else
-            {
-                routine = StartCoroutine(iETriggerEnable());
-            }
+            routine = StartCoroutine(iETriggerEnable());
         }
 
+        //this happen only once?
         IEnumerator iETriggerEnable()
         {
             yield return new WaitForSeconds(0.3f);

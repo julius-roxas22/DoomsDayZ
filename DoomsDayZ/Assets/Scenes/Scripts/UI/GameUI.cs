@@ -69,17 +69,18 @@ namespace IndieGameUISystem
 
         public void _ShowBottomTextUI()
         {
-            GameObject obj = UIElementPoolManager._GetInstance._GetPoolObject(1, _EUIElementPoolType.BottomTextUI);
-            if (null != obj)
-            {
-                obj.transform.SetParent(bottomUIContainerRectTransform);
-                obj.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-            }
+            //GameObject obj = UIElementPoolManager._GetInstance._GetPoolObject(1, _EUIElementPoolType.BottomTextUI);
+            //if (null != obj)
+            //{
+            //    obj.transform.SetParent(bottomUIContainerRectTransform);
+            //    obj.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+            //}
         }
 
         public void _CharacterCanvasDamageText(Character character, string damageText)
         {
-            GameObject obj = UIElementPoolManager._GetInstance._GetPool(character, _EUIElementPoolType.CharacterCanvasTextRootUI, 3);
+            //GameObject obj = UIElementPoolManager._GetInstance._GetPool(character, _EUIElementPoolType.CharacterCanvasTextRootUI, 3);
+            GameObject obj = PoolObjectManager._GetInstance._GetUIElementPoolLoader()._GetPool(character, _EUIElementPoolType.CharacterCanvasTextRootUI, 3);
             if (null != obj)
             {
                 obj.transform.SetParent(character._CharacterCanvasContainer.transform);

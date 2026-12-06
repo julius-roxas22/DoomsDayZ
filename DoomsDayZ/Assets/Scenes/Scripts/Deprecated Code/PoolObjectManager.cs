@@ -17,7 +17,7 @@ namespace IndieGameManagersSystem
         CharacterCanvasTextRootUI
     }
 
-    [Obsolete("Deprecated code", true)]
+    //[Obsolete("Deprecated code", true)]
     //TODO: separate every related pool object to be better structure
     public class PoolObjectManager : Singleton<PoolObjectManager>
     {
@@ -76,73 +76,59 @@ namespace IndieGameManagersSystem
         //          }
         //}
 
-        private StandardGameObjectPoolObject standardGameObjectPoolObject;
+        private UIElementPoolManager uiElementPoolObjectLoader;
 
-        public void _GetStandardGameObjectPoolObject(Character character, int maxObject)
+        public UIElementPoolManager _GetUIElementPoolLoader()
         {
-            if (null == standardGameObjectPoolObject)
+            if (null == uiElementPoolObjectLoader)
             {
-                standardGameObjectPoolObject = Instantiate(Resources.Load("StandardGameObjectPoolObject", typeof(GameObject)) as GameObject).GetComponent<StandardGameObjectPoolObject>();
-            }
-        }
-
-        private Dictionary<Character, Dictionary<_EPoolType, Queue<GameObject>>> dicPoolObjects = new Dictionary<Character, Dictionary<_EPoolType, Queue<GameObject>>>();
-        private Dictionary<_EPoolType, Queue<GameObject>> dicBottomUITextPoolObjects = new Dictionary<_EPoolType, Queue<GameObject>>(); //simple pool object
-
-        private void setUpPoolObjects(Character character, _EPoolType poolType, int maxCountPoolObject)
-        {
-
-            if (!dicPoolObjects.TryGetValue(character, out Dictionary<_EPoolType, Queue<GameObject>> dicPoolType))
-            {
-                dicPoolType = new Dictionary<_EPoolType, Queue<GameObject>>();
-                dicPoolObjects[character] = dicPoolType;
-            }
-
-            if (!dicPoolType.TryGetValue(poolType, out Queue<GameObject> queueObjects))
-            {
-                queueObjects = new Queue<GameObject>();
-                for (int i = 0; i < maxCountPoolObject; i++)
-                {
-                    PoolObject obj = instantiatePoolObject(poolType);
-                    obj.gameObject.SetActive(false);
-                    queueObjects.Enqueue(obj.gameObject);
-                }
-                dicPoolType[poolType] = queueObjects;
-            }
-        }
-
-        public GameObject _GetPoolObject(Character character, _EPoolType poolType, int maxCountObject)
-        {
-            setUpPoolObjects(character, poolType, maxCountObject);
-
-            Queue<GameObject> procList = dicPoolObjects[character][poolType];
-
-            if (procList.Count > 0)
-            {
-                GameObject obj = procList.Dequeue();
-                obj.SetActive(true);
-                return obj;
+                GameObject obj = Instantiate(Resources.Load<GameObject>("UIElementPoolObjectLoader"));
+                uiElementPoolObjectLoader = obj.GetComponent<UIElementPoolManager>();
+                return uiElementPoolObjectLoader;
             }
             return null;
         }
 
-        #region old code of getting pool object
-        //damage text ui pooling system
-        //public GameObject _GetPoolObject(Character character, _EPoolType poolType, int maxPoolCount)// there is a problem here
+        //private StandardGameObjectPoolObject standardGameObjectPoolObject;
+
+        //public void _GetStandardGameObjectPoolObject(Character character, int maxObject)
         //{
-        //    setUpPoolObjects(character, poolType, maxPoolCount);
+        //    if (null == standardGameObjectPoolObject)
+        //    {
+        //        standardGameObjectPoolObject = Instantiate(Resources.Load("StandardGameObjectPoolObject", typeof(GameObject)) as GameObject).GetComponent<StandardGameObjectPoolObject>();
+        //    }
+        //}
+
+        //private Dictionary<Character, Dictionary<_EPoolType, Queue<GameObject>>> dicPoolObjects = new Dictionary<Character, Dictionary<_EPoolType, Queue<GameObject>>>();
+        //private Dictionary<_EPoolType, Queue<GameObject>> dicBottomUITextPoolObjects = new Dictionary<_EPoolType, Queue<GameObject>>(); //simple pool object
+
+        //private void setUpPoolObjects(Character character, _EPoolType poolType, int maxCountPoolObject)
+        //{
+
+        //    if (!dicPoolObjects.TryGetValue(character, out Dictionary<_EPoolType, Queue<GameObject>> dicPoolType))
+        //    {
+        //        dicPoolType = new Dictionary<_EPoolType, Queue<GameObject>>();
+        //        dicPoolObjects[character] = dicPoolType;
+        //    }
+
+        //    if (!dicPoolType.TryGetValue(poolType, out Queue<GameObject> queueObjects))
+        //    {
+        //        queueObjects = new Queue<GameObject>();
+        //        for (int i = 0; i < maxCountPoolObject; i++)
+        //        {
+        //            PoolObject obj = instantiatePoolObject(poolType);
+        //            obj.gameObject.SetActive(false);
+        //            queueObjects.Enqueue(obj.gameObject);
+        //        }
+        //        dicPoolType[poolType] = queueObjects;
+        //    }
+        //}
+
+        //public GameObject _GetPoolObject(Character character, _EPoolType poolType, int maxCountObject)
+        //{
+        //    setUpPoolObjects(character, poolType, maxCountObject);
 
         //    Queue<GameObject> procList = dicPoolObjects[character][poolType];
-
-        //    if (procList.Count == 0)
-        //    {
-        //        for (int i = 0; i < maxPoolCount; i++)
-        //        {
-        //            GameObject obj = instantiatePoolObject(poolType).gameObject;
-        //            procList.Enqueue(obj);
-        //            obj.SetActive(false);
-        //        }
-        //    }
 
         //    if (procList.Count > 0)
         //    {
@@ -152,67 +138,94 @@ namespace IndieGameManagersSystem
         //    }
         //    return null;
         //}
-        #endregion
 
-        private void setUpBottomUITextPoolObjects(_EPoolType poolType, int maxCountObject)
-        {
-            if (!dicBottomUITextPoolObjects.TryGetValue(poolType, out Queue<GameObject> pools))
-            {
-                pools = new Queue<GameObject>();
-                for (int i = 0; i < maxCountObject; i++)
-                {
-                    PoolObject obj = instantiatePoolObject(poolType);
-                    obj.gameObject.SetActive(false);
-                    pools.Enqueue(obj.gameObject);
-                }
-                dicBottomUITextPoolObjects[poolType] = pools;
-            }
-        }
+        //#region old code of getting pool object
+        ////damage text ui pooling system
+        ////public GameObject _GetPoolObject(Character character, _EPoolType poolType, int maxPoolCount)// there is a problem here
+        ////{
+        ////    setUpPoolObjects(character, poolType, maxPoolCount);
 
-        //this is for bottom text ui
-        public GameObject _GetPoolObject(int maxCountObject, _EPoolType poolType)
-        {
-            setUpBottomUITextPoolObjects(poolType, maxCountObject);
-            Queue<GameObject> pools = dicBottomUITextPoolObjects[poolType];
+        ////    Queue<GameObject> procList = dicPoolObjects[character][poolType];
 
-            if (pools.Count > 0)
-            {
-                GameObject currentObj = pools.Dequeue();
-                currentObj.SetActive(true);
-                return currentObj;
-            }
+        ////    if (procList.Count == 0)
+        ////    {
+        ////        for (int i = 0; i < maxPoolCount; i++)
+        ////        {
+        ////            GameObject obj = instantiatePoolObject(poolType).gameObject;
+        ////            procList.Enqueue(obj);
+        ////            obj.SetActive(false);
+        ////        }
+        ////    }
 
-            return null;
-        }
+        ////    if (procList.Count > 0)
+        ////    {
+        ////        GameObject obj = procList.Dequeue();
+        ////        obj.SetActive(true);
+        ////        return obj;
+        ////    }
+        ////    return null;
+        ////}
+        //#endregion
 
-        public void _ReturnPool(PoolObject poolObject)
-        {
-            dicBottomUITextPoolObjects[poolObject._PoolType].Enqueue(poolObject.gameObject);
-            poolObject.gameObject.SetActive(false);
-        }
+        //private void setUpBottomUITextPoolObjects(_EPoolType poolType, int maxCountObject)
+        //{
+        //    if (!dicBottomUITextPoolObjects.TryGetValue(poolType, out Queue<GameObject> pools))
+        //    {
+        //        pools = new Queue<GameObject>();
+        //        for (int i = 0; i < maxCountObject; i++)
+        //        {
+        //            PoolObject obj = instantiatePoolObject(poolType);
+        //            obj.gameObject.SetActive(false);
+        //            pools.Enqueue(obj.gameObject);
+        //        }
+        //        dicBottomUITextPoolObjects[poolType] = pools;
+        //    }
+        //}
 
-        #region deperecated code return to pool
-        [Obsolete("Deprecated code", true)]
-        public void _ReturnPool(AttackInfo info, _EPoolType procType)
-        {
-            //AttackInfo info = obj.GetComponent<AttackInfo>();
-            dicPoolObjects[info._Attacker][procType].Enqueue(info.gameObject);
-            info.gameObject.SetActive(false);
-        }
-        #endregion
+        ////this is for bottom text ui
+        //public GameObject _GetPoolObject(int maxCountObject, _EPoolType poolType)
+        //{
+        //    setUpBottomUITextPoolObjects(poolType, maxCountObject);
+        //    Queue<GameObject> pools = dicBottomUITextPoolObjects[poolType];
 
-        //return the object back to pool w/ specific owner and object type
-        public void _ReturnPool(Character owner, PoolObject poolObj)
-        {
-            dicPoolObjects[owner][poolObj._PoolType].Enqueue(poolObj.gameObject);
-            poolObj.gameObject.SetActive(false);
-        }
+        //    if (pools.Count > 0)
+        //    {
+        //        GameObject currentObj = pools.Dequeue();
+        //        currentObj.SetActive(true);
+        //        return currentObj;
+        //    }
 
-        private PoolObject instantiatePoolObject(_EPoolType procType)
-        {
-            GameObject poolGameObject = Instantiate(Resources.Load<GameObject>(procType.ToString()));
-            return poolGameObject.GetComponent<PoolObject>();
-        }
+        //    return null;
+        //}
+
+        //public void _ReturnPool(PoolObject poolObject)
+        //{
+        //    dicBottomUITextPoolObjects[poolObject._PoolType].Enqueue(poolObject.gameObject);
+        //    poolObject.gameObject.SetActive(false);
+        //}
+
+        //#region deperecated code return to pool
+        //[Obsolete("Deprecated code", true)]
+        //public void _ReturnPool(AttackInfo info, _EPoolType procType)
+        //{
+        //    //AttackInfo info = obj.GetComponent<AttackInfo>();
+        //    dicPoolObjects[info._Attacker][procType].Enqueue(info.gameObject);
+        //    info.gameObject.SetActive(false);
+        //}
+        //#endregion
+
+        ////return the object back to pool w/ specific owner and object type
+        //public void _ReturnPool(Character owner, PoolObject poolObj)
+        //{
+        //    dicPoolObjects[owner][poolObj._PoolType].Enqueue(poolObj.gameObject);
+        //    poolObj.gameObject.SetActive(false);
+        //}
+
+        //private PoolObject instantiatePoolObject(_EPoolType procType)
+        //{
+        //    GameObject poolGameObject = Instantiate(Resources.Load<GameObject>(procType.ToString()));
+        //    return poolGameObject.GetComponent<PoolObject>();
+        //}
 
 
     }

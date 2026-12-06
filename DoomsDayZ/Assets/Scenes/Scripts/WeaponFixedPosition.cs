@@ -30,13 +30,6 @@ namespace IndieGameAnimationStateData
             {
                 hotBar = GameManager._GetInstance._GetItemHotbarContainer();
             }
-
-            //add it into the weapon manager to handle it specific character with weapon list
-            if (!character._SubController.enabled)
-            {
-                character._NPCBase._Weapon = /*PoolObjectManager._GetInstance._GetPoolObject(character, _EPoolType.Rock , 1);*/
-                     StandardGameObjectPoolManager._GetInstance._GetPool(character, _EStandardGameObjectPoolType.HeavyObject, 1);
-            }
         }
 
         public override void OnUpdateAnimation(Character character, AnimatorStateInfo stateInfo, Animator animator)
@@ -63,12 +56,10 @@ namespace IndieGameAnimationStateData
         //npc
         private void grabbedObject(Character character) // temporary initiate heavy object to throw by npc
         {
-            if (null != character._NPCBase._Weapon)
-            {
-                character._NPCBase._Weapon.transform.parent = character._BodyPartTransform(bodyPartName); //being child object
-                character._NPCBase._Weapon.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-                character._NPCBase._Weapon.transform.localScale = new Vector3(xScale, yScale, zScale);
-            }
+            character._NPCBase._Weapon = StandardGameObjectPoolManager._GetInstance._GetPool(character, _EStandardGameObjectPoolType.HeavyObject, 1);
+            character._NPCBase._Weapon.transform.parent = character._BodyPartTransform(bodyPartName); //being child object
+            character._NPCBase._Weapon.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+            character._NPCBase._Weapon.transform.localScale = new Vector3(xScale, yScale, zScale);
         }
 
         //HACK: every imported character model should have empty gameobject and place into his hand

@@ -12,55 +12,49 @@ namespace IndieGamePoolingSystem
         Blood_Hit_Effect
     }
 
-    public abstract class PoolObjectBase<T> : MonoBehaviour
+    public abstract class PoolObjectBase<TClass, TEnum> : MonoBehaviour
     {
-        public abstract void _SetupPool(Character character, T refence, int maxObject);
-        public abstract GameObject _GetPool(Character character, T refence, int maxObject);
-        public abstract void _ReturnPool(Character character, T refence);
+        protected Dictionary<Character, Dictionary<TEnum, Queue<GameObject>>> keyValuePairs = new Dictionary<Character, Dictionary<TEnum, Queue<GameObject>>>();
 
-        //private Dictionary<Character, Queue<GameObject>> poolObjects = new Dictionary<Character, Queue<GameObject>>();
-
-        //private void setupPool(Character keyReference, int maxObject)
-        //{
-        //    if (!poolObjects.TryGetValue(keyReference, out Queue<GameObject> queues))
-        //    {
-        //        queues = new Queue<GameObject>();
-        //        for (int i = 0; i < maxObject; i++)
-        //        {
-        //            GameObject obj = instantiatePrefab("");
-        //            obj.SetActive(false);
-        //            queues.Enqueue(obj);
-        //        }
-        //        poolObjects[keyReference] = queues;
-        //    }
-        //}
-
-        //public GameObject _GetPoolObject(Character keyReference, int maxObject)
-        //{
-        //    setupPool(keyReference, maxObject);
-
-        //    Queue<GameObject> queues = poolObjects[keyReference];
-
-        //    if (queues.Count > 0)
-        //    {
-        //        GameObject obj = queues.Dequeue();
-        //        obj.SetActive(true);
-        //        return obj;
-        //    }
-        //    return null;
-        //}
-
-        //public void _ReturnPoolObject(Character keyReference)
-        //{
-        //poolObjects[keyReference].Enqueue(keyReference.gameObject);
-        //keyReference.gameObject.SetActive(false);
-        //}
-
-        protected GameObject _InstantiatePrefab(string prefabName)
+        protected virtual void _SetUpPool(Character character, TEnum secondKeyReference, int maxPoolObject)
         {
-            GameObject obj = Instantiate(Resources.Load<GameObject>(prefabName));
-            return obj;
+            if (!keyValuePairs.TryGetValue(character, out Dictionary<TEnum, Queue<GameObject>> queues))
+            {
+                queues = new Dictionary<TEnum, Queue<GameObject>>();
+                keyValuePairs[character] = queues;
+            }
+
+            if (!queues.TryGetValue(secondKeyReference, out Queue<GameObject> pools))
+            {
+                pools = new Queue<GameObject>();
+
+                for (int i = 0; i < maxPoolObject; i++)
+                {
+                    GameObject obj = Instantiate(Resources.Load<GameObject>(secondKeyReference.ToString()));
+                    pools.Enqueue(obj);
+                    obj.SetActive(false);
+                }
+
+                queues[secondKeyReference] = pools;
+            }
         }
+
+        public virtual GameObject _GetPool(Character character, TEnum secondKeyReference, int maxPoolObject)
+        {
+            _SetUpPool(character, secondKeyReference, maxPoolObject);
+
+            Queue<GameObject> pool = keyValuePairs[character][secondKeyReference];
+
+            if (pool.Count > 0)
+            {
+                GameObject obj = pool.Dequeue();
+                obj.SetActive(true);
+                return obj;
+            }
+            return null;
+        }
+
+        public abstract void _ReturnPool(Character character, TClass poolObject);
     }
 }
 
