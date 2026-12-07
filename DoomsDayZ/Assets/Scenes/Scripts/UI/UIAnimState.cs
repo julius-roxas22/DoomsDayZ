@@ -28,18 +28,16 @@ namespace IndieGameAnimationStateData
         {
             if (disableOnStart)
             {
-
                 if (poolType == _EUIElementPoolType.CharacterCanvasTextRootUI)
                 {
                     UIElementPoolObject poolObject = animator.GetComponent<UIElementPoolObject>();
                     CharacterCanvasContainer characterCanvasContainer = animator.GetComponentInParent<CharacterCanvasContainer>();
-                    //UIElementPoolManager._GetInstance._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
-                    PoolObjectManager._GetInstance._GetUIElementPoolLoader()._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
+                    PoolObjectManager._GetInstance._GetUIElementPoolObjectLoader._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
                 }
                 else if (poolType == _EUIElementPoolType.BottomTextUI)
                 {
                     UIElementPoolObject poolObject = animator.GetComponent<UIElementPoolObject>();
-                    // UIElementPoolManager._GetInstance._ReturnPool(poolObject);
+                    PoolObjectManager._GetInstance._GetUIElementPoolObjectLoader._ReturnPool(poolObject);
                 }
             }
             isAnimated = false;
@@ -53,15 +51,15 @@ namespace IndieGameAnimationStateData
                 {
                     if (poolType == _EUIElementPoolType.CharacterCanvasTextRootUI)
                     {
+                        Debug.Log("inside update Return pool");
                         UIElementPoolObject poolObject = animator.GetComponent<UIElementPoolObject>();
                         CharacterCanvasContainer characterCanvasContainer = animator.GetComponentInParent<CharacterCanvasContainer>();
-                        //UIElementPoolManager._GetInstance._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
-                        PoolObjectManager._GetInstance._GetUIElementPoolLoader()._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
+                        PoolObjectManager._GetInstance._GetUIElementPoolObjectLoader._ReturnPool(characterCanvasContainer._CharacterOwner, poolObject);
                     }
                     else if (poolType == _EUIElementPoolType.BottomTextUI)
                     {
                         UIElementPoolObject poolObject = animator.GetComponentInParent<UIElementPoolObject>();
-                       // UIElementPoolManager._GetInstance._ReturnPool(poolObject);
+                        PoolObjectManager._GetInstance._GetUIElementPoolObjectLoader._ReturnPool(poolObject);
                     }
                     isAnimated = true;
                 }

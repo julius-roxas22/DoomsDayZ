@@ -56,7 +56,7 @@ namespace IndieGameAnimationStateData
         //npc
         private void grabbedObject(Character character) // temporary initiate heavy object to throw by npc
         {
-            character._NPCBase._Weapon = StandardGameObjectPoolManager._GetInstance._GetPool(character, _EStandardGameObjectPoolType.HeavyObject, 1);
+            character._NPCBase._Weapon = PoolObjectManager._GetInstance._GetStandardGameObjectPoolLoader._GetPool(character, _EStandardGameObjectPoolType.HeavyObject, 1); /*StandardGameObjectPoolObjectLoader._GetInstance._GetPool(character, _EStandardGameObjectPoolType.HeavyObject, 1);*/
             character._NPCBase._Weapon.transform.parent = character._BodyPartTransform(bodyPartName); //being child object
             character._NPCBase._Weapon.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
             character._NPCBase._Weapon.transform.localScale = new Vector3(xScale, yScale, zScale);

@@ -59,8 +59,8 @@ namespace IndieGameAnimationStateData
 
             if (!_DicCurrentAttack.TryGetValue(character, out AttackInfo info))//check if there is already current attack of a single character
             {
-                //GameObject obj = PoolObjectManager._GetInstance._GetPoolObject(character, _ProjectileType, 1);
-                GameObject obj = StandardGameObjectPoolManager._GetInstance._GetPool(character, poolType , 1);
+                GameObject obj = PoolObjectManager._GetInstance._GetStandardGameObjectPoolLoader._GetPool(character, poolType, 1);
+                //GameObject obj = StandardGameObjectPoolObjectLoader._GetInstance._GetPool(character, poolType , 1);
                 info = obj.GetComponent<AttackInfo>();
                 info._ResetAttack(this, character);
                 _DicCurrentAttack[character] = info;
@@ -122,8 +122,8 @@ namespace IndieGameAnimationStateData
                 if (info._IsRegisteredAttack)
                 {
                     info._IsRegisteredAttack = false;
-                    //PoolObjectManager._GetInstance._ReturnPool(character, info.GetComponent<PoolObject>());
-                    StandardGameObjectPoolManager._GetInstance._ReturnPool(character, info.GetComponent<StandardGameObjectPoolObject>());
+                    PoolObjectManager._GetInstance._GetStandardGameObjectPoolLoader._ReturnPool(character, info.GetComponent<StandardGameObjectPoolObject>());
+                    //StandardGameObjectPoolObjectLoader._GetInstance._ReturnPool(character, info.GetComponent<StandardGameObjectPoolObject>());
                     AttackManager._GetInstance._CurrentAttacks.Remove(info);
                     _DicCurrentAttack.Remove(character);
                 }
@@ -136,8 +136,8 @@ namespace IndieGameAnimationStateData
             {
                 if (_DicCurrentAttack.ContainsKey(character))
                 {
-                    //PoolObjectManager._GetInstance._ReturnPool(character, info.GetComponent<PoolObject>());
-                    StandardGameObjectPoolManager._GetInstance._ReturnPool(character, info.GetComponent<StandardGameObjectPoolObject>());
+                    PoolObjectManager._GetInstance._GetStandardGameObjectPoolLoader._ReturnPool(character, info.GetComponent<StandardGameObjectPoolObject>());
+                    //StandardGameObjectPoolObjectLoader._GetInstance._ReturnPool(character, info.GetComponent<StandardGameObjectPoolObject>());
                     AttackManager._GetInstance._CurrentAttacks.Remove(info);
                 }
                 _DicCurrentAttack.Remove(character);

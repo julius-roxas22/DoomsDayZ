@@ -20,13 +20,13 @@ namespace IndieGameInventorySystem
         private Coroutine routine;
         private AudioSource source;
         private AudioProgress audioProgress;
-        private StandardGameObjectPoolObject standardGameObjectPoolObject;
+        private StandardGameObjectPoolObject poolObject;
 
         public override void Awake()
         {
             boxCollider = GetComponent<BoxCollider>();
             audioProgress = GetComponent<AudioProgress>();
-            standardGameObjectPoolObject = GetComponent<StandardGameObjectPoolObject>();
+            poolObject = GetComponent<StandardGameObjectPoolObject>();
         }
 
         public override void Update()
@@ -115,7 +115,8 @@ namespace IndieGameInventorySystem
                 CameraManager._GetInstance._TriggerShakeCamera(0.9f);
             }
 
-            StandardGameObjectPoolManager._GetInstance._ReturnPool(_Attacker, standardGameObjectPoolObject);
+            //StandardGameObjectPoolObjectLoader._GetInstance._ReturnPool(_Attacker, standardGameObjectPoolObject);
+            PoolObjectManager._GetInstance._GetStandardGameObjectPoolLoader._ReturnPool(_Attacker, poolObject);
             Destroy(GetComponent<Rigidbody>());
             _IsThrowing = false;
             _RigidBody = null;
