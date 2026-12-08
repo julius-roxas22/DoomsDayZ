@@ -6,13 +6,6 @@ using System;
 
 namespace IndieGamePoolingSystem
 {
-
-    public enum _EParticleAndVFXPoolType
-    {
-        None,
-        Blood_Hit_Effect
-    }
-
     public abstract class PoolObjectBase<TClass, TEnum> /*where TClass : class where TEnum : struct , Enum*/: MonoBehaviour where TClass : MonoBehaviour where TEnum : struct, Enum
     {
         protected Dictionary<Character, Dictionary<TEnum, Queue<GameObject>>> poolObjectTree = new Dictionary<Character, Dictionary<TEnum, Queue<GameObject>>>();

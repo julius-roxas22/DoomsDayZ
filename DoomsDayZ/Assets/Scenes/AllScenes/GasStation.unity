@@ -418,7 +418,7 @@ PrefabInstance:
     - target: {fileID: 5016727150428611209, guid: 6889368d989733441b4ef63a8755fea2,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2057,7 +2057,12 @@ PrefabInstance:
     - target: {fileID: 4079778880091947584, guid: 3e19548ab84038c40bca61914615bd03,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6617578211493794538, guid: 3e19548ab84038c40bca61914615bd03,
+        type: 3}
+      propertyPath: VelocityModule.enabled
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6647,7 +6652,7 @@ PrefabInstance:
     - target: {fileID: 7291534041142480270, guid: ecc914cc7ced152459515f633432feb6,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10560,7 +10565,7 @@ PrefabInstance:
     - target: {fileID: 2444670192343027249, guid: d25c12ee577b0984cb0ed14d97f714b4,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
         type: 3}

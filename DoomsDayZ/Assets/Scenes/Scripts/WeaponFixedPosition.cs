@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using IndieGameCharacterControllerSystem;
 using IndieGameManagersSystem;
-using IndieGameInventorySystem;
+using IndieGamePoolingSystem;
 using IndieGameUISystem;
 
 namespace IndieGameAnimationStateData

@@ -10,11 +10,12 @@ namespace IndieGameAttackSystem
     public class AttackInfo : MonoBehaviour
     {
         public BaseDamage _BaseDamageType;
-        public Character _Attacker;
+        public Character _Attacker, _DamageTaker;
         public bool _MustCollide;
         public bool _IsRegisteredAttack;
         public List<string> _AttackParts = new List<string>();
         //public GameObject _ObjectAttack;
+        public ParticleSystem _ParticleEffect;
         public int _Damage;
 
         public void _ResetAttack(BaseDamage pressAttack, Character attacker)

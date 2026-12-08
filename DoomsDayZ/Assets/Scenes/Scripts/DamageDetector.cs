@@ -4,8 +4,7 @@ using UnityEngine;
 using IndieGameCharacterControllerSystem;
 using IndieGameManagersSystem;
 using IndieGameAudioSystem;
-using IndieGameUISystem;
-using TMPro;
+using IndieGamePoolingSystem;
 
 namespace IndieGameAttackSystem
 {
@@ -125,6 +124,8 @@ namespace IndieGameAttackSystem
                                 info._BaseDamageType._ZForce);
                             character._CharacterRagdoll._TriggerPart = trigger;
                             character._CharacterRagdoll._IsBodyPartHit = true;
+                            info._DamageTaker = character;
+                            enableBloodHitEffect(trigger, info);
                             return true;
                         }
                     }
@@ -146,9 +147,21 @@ namespace IndieGameAttackSystem
 
             character._HealthSystem._DefenseData._CurrentHealth -= info._Damage;
             _HitReactionTriggered(character);
-            //_ShowDamageText(info._Damage);
             GameManager._GetInstance._GetGameUI()._CharacterCanvasDamageText(character, info._Damage.ToString());
             character._CharacterRagdoll._RagdollChecker(character);
+        }
+
+        private void enableBloodHitEffect(TriggerDetector triggerPart, AttackInfo info)
+        {
+            GameObject obj = PoolObjectManager._GetInstance._GetParticleAndVFXPoolLoader._GetPool(character, _EParticleAndVFXPoolType.Blood_Hit_Effect, character._CharacterRagdoll._RagdollParts.Count);
+            if (null != obj)
+            {
+                obj.transform.parent = triggerPart.transform;
+                obj.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                ParticleSystem particle = obj.GetComponent<ParticleSystem>();
+                info._ParticleEffect = particle;
+                particle.Play();
+            }
         }
 
         //boomer explode damage

@@ -23,6 +23,7 @@ namespace IndieGameManagersSystem
     {
         private UIElementPoolObjectLoader uiElementPoolObjectLoader;
         private StandardGameObjectPoolObjectLoader standardGameObjectPoolObject;
+        private ParticleAndVFXPoolObjectLoader particleAndVFXPoolObjectLoader;
 
         public UIElementPoolObjectLoader _GetUIElementPoolObjectLoader
         {
@@ -47,6 +48,19 @@ namespace IndieGameManagersSystem
                     standardGameObjectPoolObject = obj.GetComponent<StandardGameObjectPoolObjectLoader>();
                 }
                 return standardGameObjectPoolObject;
+            }
+        }
+
+        public ParticleAndVFXPoolObjectLoader _GetParticleAndVFXPoolLoader
+        {
+            get
+            {
+                if (null == particleAndVFXPoolObjectLoader)
+                {
+                    GameObject obj = Instantiate(Resources.Load<GameObject>("ParticleAndVFXPoolObjectLoader"));
+                    particleAndVFXPoolObjectLoader = obj.GetComponent<ParticleAndVFXPoolObjectLoader>();
+                }
+                return particleAndVFXPoolObjectLoader;
             }
         }
     }

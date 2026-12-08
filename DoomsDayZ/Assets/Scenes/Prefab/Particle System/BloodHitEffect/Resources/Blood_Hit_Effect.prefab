@@ -11,8 +11,9 @@ GameObject:
   - component: {fileID: 1213177426461913940}
   - component: {fileID: 6617578211493794538}
   - component: {fileID: 5302425815815952410}
+  - component: {fileID: -2512353333765709777}
   m_Layer: 0
-  m_Name: Hit Effect (Blood)
+  m_Name: Blood_Hit_Effect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4898,6 +4899,19 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &-2512353333765709777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4079778880091947584}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aedff5d4a8d13e645852862f2cc8c9b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _PoolType: 1
 --- !u!1 &8561329104817523655
 GameObject:
   m_ObjectHideFlags: 0

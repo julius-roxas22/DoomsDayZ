@@ -126,6 +126,12 @@ namespace IndieGameAnimationStateData
                     //StandardGameObjectPoolObjectLoader._GetInstance._ReturnPool(character, info.GetComponent<StandardGameObjectPoolObject>());
                     AttackManager._GetInstance._CurrentAttacks.Remove(info);
                     _DicCurrentAttack.Remove(character);
+                    if (null != info._ParticleEffect)
+                    {
+                        ParticleSystem particle = info._ParticleEffect;
+                        particle.Stop();
+                        PoolObjectManager._GetInstance._GetParticleAndVFXPoolLoader._ReturnPool(info._DamageTaker, particle.gameObject.GetComponent<ParticleAndVFXPoolObject>());
+                    }
                 }
             }
         }

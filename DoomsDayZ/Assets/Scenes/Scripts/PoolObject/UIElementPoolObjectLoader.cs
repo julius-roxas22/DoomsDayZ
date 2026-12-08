@@ -4,7 +4,7 @@ using UnityEngine;
 using IndieGameCharacterControllerSystem;
 using IndieGamePoolingSystem;
 
-namespace IndieGameManagersSystem
+namespace IndieGamePoolingSystem
 {
     public enum _EUIElementPoolType
     {

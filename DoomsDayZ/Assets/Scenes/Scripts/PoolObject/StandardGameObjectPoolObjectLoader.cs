@@ -4,7 +4,7 @@ using UnityEngine;
 using IndieGameCharacterControllerSystem;
 using IndieGamePoolingSystem;
 
-namespace IndieGameManagersSystem
+namespace IndieGamePoolingSystem
 {
     public enum _EStandardGameObjectPoolType
     {
@@ -13,7 +13,7 @@ namespace IndieGameManagersSystem
         HeavyObject
     }
 
-    public class StandardGameObjectPoolObjectLoader : PoolObjectBase<StandardGameObjectPoolObject , _EStandardGameObjectPoolType>
+    public class StandardGameObjectPoolObjectLoader : PoolObjectBase<StandardGameObjectPoolObject, _EStandardGameObjectPoolType>
     {
         public override void _ReturnPool(Character character, StandardGameObjectPoolObject poolObject)
         {
