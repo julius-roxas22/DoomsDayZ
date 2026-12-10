@@ -125,7 +125,7 @@ namespace IndieGameAttackSystem
                             character._CharacterRagdoll._TriggerPart = trigger;
                             character._CharacterRagdoll._IsBodyPartHit = true;
                             info._DamageTaker = character;
-                            enableBloodHitEffect(trigger, info);
+                            enableBloodHitEffect(trigger.transform, info);
                             return true;
                         }
                     }
@@ -151,15 +151,17 @@ namespace IndieGameAttackSystem
             character._CharacterRagdoll._RagdollChecker(character);
         }
 
-        private void enableBloodHitEffect(TriggerDetector triggerPart, AttackInfo info)
+        private void enableBloodHitEffect(Transform attackType, AttackInfo info)
         {
-            GameObject obj = PoolObjectManager._GetInstance._GetParticleAndVFXPoolLoader._GetPool(character, _EParticleAndVFXPoolType.Blood_Hit_Effect, character._CharacterRagdoll._RagdollParts.Count);
+            GameObject obj = PoolObjectManager._GetInstance._GetParticleAndVFXPoolLoader._GetPool(character, _EParticleAndVFXPoolType.Blood_Hit_Effect, 1);
             if (null != obj)
             {
-                obj.transform.parent = triggerPart.transform;
+                obj.transform.parent = attackType;
                 obj.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
                 ParticleSystem particle = obj.GetComponent<ParticleSystem>();
                 info._ParticleEffect = particle;
+                particle.Stop();
+                particle.Clear(true);
                 particle.Play();
             }
         }
