@@ -153,7 +153,7 @@ namespace IndieGameAttackSystem
 
         private void enableBloodHitEffect(Transform attackType, AttackInfo info)
         {
-            GameObject obj = PoolObjectManager._GetInstance._GetParticleAndVFXPoolLoader._GetPool(character, _EParticleAndVFXPoolType.Blood_Hit_Effect, 1);
+            GameObject obj = PoolObjectManager._GetInstance._GetParticleAndVFXPoolLoader._GetPool(character, _EParticleAndVFXPoolType.Blood_Hit_Effect, 4);
             if (null != obj)
             {
                 obj.transform.parent = attackType;
