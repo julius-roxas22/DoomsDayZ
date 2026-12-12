@@ -160,9 +160,9 @@ namespace IndieGameAttackSystem
                 obj.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
                 ParticleSystem particle = obj.GetComponent<ParticleSystem>();
                 info._ParticleEffect = particle;
-                particle.Stop();
-                particle.Clear(true);
-                particle.Play();
+                //particle.Stop();
+                //particle.Clear(true);
+                //particle.Play();
             }
         }
 

@@ -4,6 +4,7 @@ using UnityEngine;
 using IndieGameCharacterControllerSystem;
 using IndieGameManagersSystem;
 using IndieGameAudioSystem;
+using IndieGamePoolingSystem;
 
 namespace IndieGameNpcSystem
 {
@@ -107,6 +108,12 @@ namespace IndieGameNpcSystem
 
             isExploded = true;
             StartCoroutine(selfController._IEvanishDeadBody(0.01f));
+            GameObject obj = PoolObjectManager._GetInstance._GetParticleAndVFXPoolLoader._GetPool(selfController, _EParticleAndVFXPoolType.Blood_Splatter, 1);
+            if (null != obj)
+            {
+                obj.transform.position = selfController.transform.position + (Vector3.up * 0.4f);
+                obj.GetComponent<ParticleAndVFXPoolObject>()._ScheduleTurnOff(selfController);
+            }
 
             Collider[] colliders = Physics.OverlapSphere(transform.position, explosionRadius);
 
@@ -114,7 +121,7 @@ namespace IndieGameNpcSystem
             {
                 Character character = col.GetComponent<Character>();
 
-                if (null == character || selfController == character) // add a guard here
+                if (null == character || selfController == character)
                 {
                     continue;
                 }
@@ -129,7 +136,7 @@ namespace IndieGameNpcSystem
 
                 if (null != character._DamageDetector)
                 {
-                    character._DamageDetector._TakeDamage(/*character,*/ explosionDamage);
+                    character._DamageDetector._TakeDamage(explosionDamage);
                 }
             }
         }
@@ -144,7 +151,8 @@ namespace IndieGameNpcSystem
                     continue;
                 }
 
-                if (trigger._BodyPartName == _EBodyPartType.LOWER_BODY || trigger._BodyPartName == _EBodyPartType.LEG)
+                //if (trigger._BodyPartName == _EBodyPartType.LOWER_BODY || trigger._BodyPartName == _EBodyPartType.LEG)
+                if (col.gameObject.name.ToLower().Contains("spine"))
                 {
                     return trigger;
                 }

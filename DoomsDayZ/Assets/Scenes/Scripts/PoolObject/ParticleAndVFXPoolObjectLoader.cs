@@ -8,7 +8,8 @@ namespace IndieGamePoolingSystem
     public enum _EParticleAndVFXPoolType
     {
         None,
-        Blood_Hit_Effect
+        Blood_Hit_Effect,
+        Blood_Splatter,
     }
 
     public class ParticleAndVFXPoolObjectLoader : PoolObjectBase<ParticleAndVFXPoolObject, _EParticleAndVFXPoolType>

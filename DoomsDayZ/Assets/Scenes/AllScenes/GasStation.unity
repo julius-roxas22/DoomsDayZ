@@ -418,7 +418,7 @@ PrefabInstance:
     - target: {fileID: 5016727150428611209, guid: 6889368d989733441b4ef63a8755fea2,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1378,6 +1378,79 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 331476662}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &349289378
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2444670192343027249, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_Name
+      value: Zombie Ortiz(Boomer) Variant (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2444670192343027249, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.51
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -10.17
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d25c12ee577b0984cb0ed14d97f714b4, type: 3}
 --- !u!1001 &376255871
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3618,6 +3691,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Zombie Actisdato Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 4864737436019672538, guid: f1c12d918c6b15d44ace31b87bee565c,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7078439964315250233, guid: f1c12d918c6b15d44ace31b87bee565c,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -4500,6 +4578,79 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1001 &926753088
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2444670192343027249, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_Name
+      value: Zombie Ortiz(Boomer) Variant (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2444670192343027249, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.19
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -16.71
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521751124584615048, guid: d25c12ee577b0984cb0ed14d97f714b4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d25c12ee577b0984cb0ed14d97f714b4, type: 3}
 --- !u!4 &1004975240 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2218320362606661177, guid: dd3a2a648b64775418a06708f74a1fcc,
@@ -6205,7 +6356,7 @@ PrefabInstance:
     - target: {fileID: 7291534041142480270, guid: ecc914cc7ced152459515f633432feb6,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10397,6 +10548,8 @@ SceneRoots:
   - {fileID: 778529777}
   - {fileID: 84951551}
   - {fileID: 3773005376608866972}
+  - {fileID: 349289378}
+  - {fileID: 926753088}
   - {fileID: 1276587600}
   - {fileID: 1355013275}
   - {fileID: 762513344}
