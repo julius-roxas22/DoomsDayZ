@@ -16,7 +16,7 @@ namespace IndieGameInventorySystem
         [Header("Basic Details Setup")]
         [SerializeField] private float reachedEndDistanceForce;
 
-        [HideInInspector] public Vector3 startPointPosition; // this variable is starting point of position when the weapon is throw --
+        [HideInInspector] public Vector3 _StartPointPosition; // this variable is starting point of position when the weapon is throw --
         [HideInInspector] public BoxCollider _BoxCollider;
 
         private AudioProgress progress;
@@ -37,7 +37,7 @@ namespace IndieGameInventorySystem
             {
                 // just to check the distance between the melee weapon and max travel distance
                 // just keep moving and rotating the melee weapon 
-                if ((startPointPosition - transform.position).sqrMagnitude <= maxDistance)
+                if ((_StartPointPosition - transform.position).sqrMagnitude <= maxDistance)
                 {
                     transform.position += _MoveDirection * travelSpeed * Time.deltaTime;
                     transform.Rotate(rotateDirection * Time.deltaTime);

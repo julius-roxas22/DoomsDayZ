@@ -155,7 +155,7 @@ MonoBehaviour:
   _ZForce: 3500
   _WeaponMeleeData: {fileID: 11400000, guid: 6c66df4b3c21b42459405b943418c219, type: 2}
   reachedEndDistanceForce: 300
-  startPointPosition: {x: 0, y: 0, z: 0}
+  _StartPointPosition: {x: 0, y: 0, z: 0}
   _BoxCollider: {fileID: 0}
 --- !u!114 &2045167062682610150
 MonoBehaviour:
@@ -190,7 +190,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 0.9636676, y: 1.7384771, z: 0.5559581}
   m_Center: {x: 0.018166624, y: -0.10328645, z: 0.0027724155}
@@ -216,8 +216,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0

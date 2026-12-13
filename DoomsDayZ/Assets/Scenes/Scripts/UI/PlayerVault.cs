@@ -5,29 +5,32 @@ using IndieGameCharacterControllerSystem;
 using IndieGameInventorySystem;
 using IndieGameManagersSystem;
 
+//this script is a container that handle all the data or item
 namespace IndieGameUISystem
 {
     public class PlayerVault : MonoBehaviour
     {
         public Character _Owner;
-        public List<GameObject> _Items = new List<GameObject>();
+        //public List<GameObject> _Items = new List<GameObject>();
+        public PlayerVaultData _PlayerVaultData;
 
         public void _AddItems(GameObject obj)
         {
-            if (!_Items.Contains(obj))
+            //GameObject objFromPreFab = obj.GetComponent<WeaponMelee>()._WeaponMeleeData._WeaponObject;
+            if (!_PlayerVaultData._Items.Contains(obj))
             {
-                _Items.Add(obj);
+                _PlayerVaultData._Items.Add(obj);
                 GameManager._GetInstance._GetItemHotbarContainer()._SetItemHeld(obj);//set item hotbar visible
             }
         }
 
         public void _RemoveItems(GameObject item)
         {
-            for (int i = 0; i < _Items.Count; i++)
+            for (int i = 0; i < _PlayerVaultData._Items.Count; i++)
             {
-                if (_Items[i] == item)
+                if (_PlayerVaultData._Items[i] == item)
                 {
-                    _Items.RemoveAt(i);
+                    _PlayerVaultData._Items.RemoveAt(i);
                 }
             }
 
@@ -36,7 +39,7 @@ namespace IndieGameUISystem
 
         public GameObject _GetItemByWeapon(GameObject obj)
         {
-            foreach (GameObject o in _Items)
+            foreach (GameObject o in _PlayerVaultData._Items)
             {
                 if (o == obj)
                 {
@@ -49,7 +52,7 @@ namespace IndieGameUISystem
         //just temporary searching by weapon items only
         public GameObject _GetItemObject(GameObject item)
         {
-            foreach (GameObject i in _Items)
+            foreach (GameObject i in _PlayerVaultData._Items)
             {
                 if (i == item)
                 {

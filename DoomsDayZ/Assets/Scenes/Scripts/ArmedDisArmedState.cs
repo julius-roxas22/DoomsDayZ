@@ -4,6 +4,7 @@ using UnityEngine;
 using IndieGameCharacterControllerSystem;
 using IndieGameManagersSystem;
 using IndieGameUISystem;
+using IndieGameInventorySystem;
 
 namespace IndieGameAnimationStateData
 {
@@ -59,7 +60,8 @@ namespace IndieGameAnimationStateData
         {
             List<Collider> itemsDetects = character._VicinityDetector._VicinityDetects;
             int rand = Random.Range(0, itemsDetects.Count - 1);
-            GameObject obj = itemsDetects[rand].gameObject;
+            //to prevent type mismatch in the playervault scriptable object.
+            GameObject obj = itemsDetects[rand].GetComponent<WeaponMelee>()._WeaponMeleeData._WeaponObjectPrefab;
             GameManager._GetInstance._GetPlayerVault()._AddItems(obj);
             playerVault._SetAsChildPosition(obj);
         }

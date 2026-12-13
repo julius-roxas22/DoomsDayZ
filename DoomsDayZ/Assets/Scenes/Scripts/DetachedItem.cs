@@ -112,7 +112,7 @@ namespace IndieGameAnimationStateData
                 weaponMelee.transform.position = character.transform.position + Vector3.up * 1.5f + (character.transform.forward * detachedRange); // start position
                 weaponMelee.transform.rotation = Quaternion.LookRotation(character.transform.right);// just to face the right direction
                 weaponMelee._MoveDirection = character.transform.forward;// just to move infront of the character
-                weaponMelee.startPointPosition = weaponMelee.transform.position;
+                weaponMelee._StartPointPosition = weaponMelee.transform.position;
                 weaponMelee._RigidBody.isKinematic = true;
                 weaponMelee._BoxCollider.isTrigger = true;
                 character._HealthSystem._DefenseData._CurrentStamina -= 20f; // deducted stamina when weapon throws it

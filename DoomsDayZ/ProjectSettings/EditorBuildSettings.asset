@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/AllScenes/GasStation.unity
     guid: 7cf3a7db33e625a44b1f4f27d7d4ecaf
+  - enabled: 1
+    path: Assets/Scenes/AllScenes/WeaponInspect.unity
+    guid: d552b5f6fc4146146b3dcdff9ece72bc
   m_configObjects: {}

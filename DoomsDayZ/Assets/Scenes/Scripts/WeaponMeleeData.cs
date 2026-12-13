@@ -22,7 +22,7 @@ namespace IndieGameInventorySystem
 
         [Space(17)]
         [Header("Weapon Details")]
-      //  public GameObject _WeaponObject; //weapon object prefab just to determine during runtime
+        public GameObject _WeaponObjectPrefab; //weapon object prefab just to determine during runtime
         public Sprite _WeaponSpriteImage;
     }
 }
