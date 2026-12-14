@@ -23,7 +23,6 @@ namespace IndieGameAnimationStateData
 
         public override void OnUpdateAnimation(Character character, AnimatorStateInfo stateInfo, Animator animator)
         {
-
             if (character._IsEquiped)
             {
                 if (character._Controller._IsDroppingWeapon)
@@ -33,7 +32,7 @@ namespace IndieGameAnimationStateData
             }
             else
             {
-                pickUpdateState(character, animator);
+                pickUpItemState(character, animator);
             }
         }
 
@@ -43,7 +42,7 @@ namespace IndieGameAnimationStateData
             animator.SetBool(_ETransitionParameters.IsDroppingWeapon.ToString(), false);
         }
 
-        private void pickUpdateState(Character character, Animator animator)
+        private void pickUpItemState(Character character, Animator animator)
         {
             List<Collider> weaponList = character._VicinityDetector._VicinityDetects;
 
@@ -56,7 +55,6 @@ namespace IndieGameAnimationStateData
             {
                 return;
             }
-
 
             if (GameManager._GetInstance._GetItemHotbarContainer()._IsItemSlotIsFull)
             {

@@ -26,7 +26,7 @@ namespace IndieGameUISystem
             }
         }
 
-        //check every item slot is full
+        //check every item slot if full
         public bool _IsItemSlotIsFull
         {
             get

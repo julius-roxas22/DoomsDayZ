@@ -388,7 +388,7 @@ MonoBehaviour:
   _ZForce: 3500
   _WeaponMeleeData: {fileID: 11400000, guid: fa87f75efb3b20e48a462fabc48d062a, type: 2}
   reachedEndDistanceForce: 250
-  startPointPosition: {x: -4.220172, y: 2.0511777, z: -0.27363077}
+  _StartPointPosition: {x: 0, y: 0, z: 0}
   _BoxCollider: {fileID: -8997294024462704525}
 --- !u!114 &5309546375428816459
 MonoBehaviour:

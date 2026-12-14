@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57efe715e06de764dbb60ac00718bcd9, type: 3}
-  m_Name: General_ArmedDisArmed (Grab)
+  m_Name: General_EquipedAndDisArmed (Equip)
   m_EditorClassIdentifier: 
   animationTiming: 0.85
   disarmWeapon: 0
-  grabItem: 1
+  isWeaponEquiped: 1
   bodyPartName: 

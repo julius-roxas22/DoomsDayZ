@@ -14,7 +14,7 @@ namespace IndieGameAnimationStateData
     {
         [SerializeField] private float animationTiming;
         [SerializeField] private bool disarmWeapon;
-        [SerializeField] private bool grabItem;
+        [SerializeField] private bool isWeaponEquiped;
         [SerializeField] private string bodyPartName;
         private bool isAnimatated;
         private PlayerVault playerVault;
@@ -26,9 +26,9 @@ namespace IndieGameAnimationStateData
                 playerVault = GameManager._GetInstance._GetPlayerVault();
             }
 
-            if (grabItem && disarmWeapon)
+            if (isWeaponEquiped && disarmWeapon)
             {
-                grabItem = false;
+                isWeaponEquiped = false;
                 disarmWeapon = false;
             }
 
@@ -39,9 +39,9 @@ namespace IndieGameAnimationStateData
         {
             if (stateInfo.normalizedTime >= animationTiming && !isAnimatated)
             {
-                if (grabItem)
+                if (isWeaponEquiped)
                 {
-                    grab(character);
+                    equipWeapon(character);
                 }
                 else if (disarmWeapon)
                 {
@@ -56,12 +56,13 @@ namespace IndieGameAnimationStateData
             isAnimatated = false;
         }
 
-        private void grab(Character character)
+        private void equipWeapon(Character character)
         {
             List<Collider> itemsDetects = character._VicinityDetector._VicinityDetects;
             int rand = Random.Range(0, itemsDetects.Count - 1);
             //to prevent type mismatch in the playervault scriptable object.
-            GameObject obj = itemsDetects[rand].GetComponent<WeaponMelee>()._WeaponMeleeData._WeaponObjectPrefab;
+            //GameObject obj = itemsDetects[rand].GetComponent<WeaponMelee>()._WeaponMeleeData._WeaponObjectPrefab;
+            GameObject obj = itemsDetects[rand].gameObject;
             GameManager._GetInstance._GetPlayerVault()._AddItems(obj);
             playerVault._SetAsChildPosition(obj);
         }
@@ -69,8 +70,8 @@ namespace IndieGameAnimationStateData
         private void disArmWeapon(Character character)
         {
             Transform bodyPartTransform = character._BodyPartTransform(bodyPartName); // get the parent transform
-            GameObject obj1 = bodyPartTransform.GetChild(0).gameObject; //get the weapon from parent
-            playerVault._SetAsChildPosition(obj1);
+            GameObject obj = bodyPartTransform.GetChild(0).gameObject; //get the weapon from parent
+            playerVault._SetAsChildPosition(obj);
             character._IsEquiped = false;
             character._CharacterRagdoll._SetupRagdollParts();
         }

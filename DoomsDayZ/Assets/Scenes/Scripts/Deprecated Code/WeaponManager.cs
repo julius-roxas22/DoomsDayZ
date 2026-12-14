@@ -38,9 +38,9 @@ namespace IndieGameManagersSystem
 
             PlayerVault vault = GameManager._GetInstance._GetPlayerVault();
             vault._Owner = character;
-            if (!vault._PlayerVaultData._Items.Contains(weapon))
+            if (!vault._Items.Contains(weapon))
             {
-                vault._PlayerVaultData._Items.Add(weapon);
+                vault._Items.Add(weapon);
             }
             GameManager._GetInstance._GetItemHotbarContainer()._SetItemHeld(weapon);
         }

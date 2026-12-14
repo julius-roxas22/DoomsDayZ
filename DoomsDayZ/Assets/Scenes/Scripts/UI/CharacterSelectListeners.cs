@@ -31,7 +31,7 @@ namespace IndieGameGameControllerSystem
             }
 
             setCharacterDetails(gameController._Character);
-            CameraManager._GetInstance._SelectedCharacters(gameController._Character._CharacterNameType);
+            CameraManager._GetInstance._SelectedCharacters(gameController._Character._CharacterNameType);//camera focus on to character selected
         }
 
         private void setCharacterDetails(Character character)

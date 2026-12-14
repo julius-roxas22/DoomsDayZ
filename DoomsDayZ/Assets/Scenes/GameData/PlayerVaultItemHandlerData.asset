@@ -12,6 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10d20e5e446adb42ae3df1f689d5230, type: 3}
   m_Name: PlayerVaultItemHandlerData
   m_EditorClassIdentifier: 
-  _Items:
-  - {fileID: 5460236432652059392, guid: 217ee16bc0a693249adf65b7044f9d41, type: 3}
-  - {fileID: 2923495062865804330, guid: dd3a2a648b64775418a06708f74a1fcc, type: 3}
+  _Items: []
