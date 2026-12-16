@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 
 using IndieGameAnimationStateData;
 using IndieGameManagersSystem;
@@ -80,12 +78,6 @@ namespace IndieGameCharacterControllerSystem
 
         private void Update()
         {
-            //TODO: temp code
-            if (Input.GetKey(KeyCode.I))
-            {
-                SceneManager.LoadScene("WeaponInspect");
-            }
-
             if (_Controller._Attack)
             {
                 if (_AttackButtonReset)
