@@ -8,6 +8,7 @@ using IndieGameGameControllerSystem;
 using IndieGameManagersSystem;
 using IndieGamePoolingSystem;
 
+//this script attached to the gameobject in the hierarchy
 namespace IndieGameUISystem
 {
     public class GameUI : MonoBehaviour
