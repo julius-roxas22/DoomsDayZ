@@ -10,19 +10,18 @@ using IndieGameInventorySystem;
 public class ItemButtonList : MonoBehaviour
 {
     public GameObject _ItemWrapper; //manually assigned
-    public GameObject _ItemInitiated;
+    public GameObject _CurrentObjectActive;
+    public Item _CurrentItemActive;
     public List<Item> _ItemList = new List<Item>();
-    // public List<GameObject> _WrapperChildObjects = new List<GameObject>();
+    [Space(17)]
+    [Header("Item Wrapper Default Position and Rotation")]
+    // use as default everytime item will be select; this is manually assigned
+    [SerializeField] private Vector3 wrapperDefaultPosition;
+    [SerializeField] private Vector3 wrapperDefaultRotation;
 
     private void Awake()
     {
         List<GameObject> items = GameManager._GetInstance._GetPlayerVault()._PlayerVaultData._Items;
-        //if (_ItemWrapper.transform.childCount == 0)
-        //{
-        //    //get the first value of item to make a new one view
-        //    _ItemInitiated = Instantiate(Resources.Load<GameObject>(items[0].name));
-        //    _SetPosition(_ItemInitiated);
-        //}
 
         for (int i = 0; i < items.Count; i++)//instantiate item list in item button list
         {
@@ -43,10 +42,6 @@ public class ItemButtonList : MonoBehaviour
             GameObject prefabObject = Instantiate(Resources.Load<GameObject>(items[i].name));
             prefabObject.SetActive(false);
             _SetPosition(prefabObject);
-            //if (!_WrapperChildObjects.Contains(prefabObject))
-            //{
-            //    _WrapperChildObjects.Add(prefabObject);
-            //}
 
             //instantiate item button listeners for every item object
             GameObject listenerObject = Instantiate(Resources.Load<GameObject>("ItemButtonListeners"));
@@ -62,47 +57,50 @@ public class ItemButtonList : MonoBehaviour
 
         //set the random item visible at the very first time
         int randIndex = Random.Range(0, _ItemWrapper.transform.childCount);
-        _ItemInitiated = _ItemWrapper.transform.GetChild(randIndex).gameObject;
-        _ItemInitiated.SetActive(true);
-        _ItemList[randIndex]._ItemImageSelectedIcon.gameObject.SetActive(true);
+        _CurrentObjectActive = _ItemWrapper.transform.GetChild(randIndex).gameObject;
+        _CurrentObjectActive.SetActive(true);
+        Item currentItem = _ItemList[randIndex]/*._ItemImageSelectedIcon.gameObject.SetActive(true)*/;
+        _CurrentItemActive = currentItem;
+        currentItem._ItemImageSelectedIcon.gameObject.SetActive(true);
     }
 
-    public Item _ItemListIndex(GameObject obj)
+    public Item _GetItemList(Item current)
     {
-        Item targetIndex = null;
         if (_ItemList.Count == 0)
         {
-            return targetIndex;
+            return null;
         }
 
         for (int i = 0; i < _ItemList.Count; i++)
         {
-            if (obj == _ItemList[i]._WeaponData._WeaponObjectPrefab)
+            if (current == _ItemList[i])
             {
-                targetIndex = _ItemList[i];
+                return _ItemList[i];
             }
         }
 
-        return targetIndex;
+        return null;
     }
 
-    public int _ItemWrapperChildIndex(GameObject obj)
+    public int _GetChildIndexItemWrapper(GameObject current)
     {
-        int targetIndex = 0;
         if (_ItemWrapper.transform.childCount == 0)
         {
-            return targetIndex;
+            return -1;
         }
 
-        for (int i = 0; i < _ItemWrapper.transform.childCount; i++)
+        Transform parent = _ItemWrapper.transform;
+
+        for (int i = 0; i < parent.childCount; i++)
         {
-            if (obj == _ItemWrapper.transform.GetChild(i).gameObject)
+            GameObject prefab = parent.GetChild(i).gameObject.GetComponent<WeaponMelee>()._WeaponMeleeData._WeaponObjectPrefab;
+            if (current == prefab)
             {
-                targetIndex = i;
+                return i;
             }
         }
 
-        return targetIndex;
+        return -1;
     }
 
     //reusable method
@@ -115,12 +113,15 @@ public class ItemButtonList : MonoBehaviour
         }
 
         obj.transform.parent = _ItemWrapper.transform;//set as a child object
-        obj.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity); //reset position and rotation
         obj.transform.localPosition = new Vector3(0f, -0.3f, 0f);//set new position
+        obj.transform.localRotation = Quaternion.identity;
         if (null == obj.GetComponent<ItemMouseDrag>())//add item mouse drag script as a compnenent when doesnt have yet
         {
             ItemMouseDrag mouseDrag = obj.AddComponent<ItemMouseDrag>();
             mouseDrag._ItemWrapper = _ItemWrapper;
         }
+
+        _ItemWrapper.transform.position = wrapperDefaultPosition;
+        _ItemWrapper.transform.rotation = Quaternion.Euler(wrapperDefaultRotation);
     }
 }

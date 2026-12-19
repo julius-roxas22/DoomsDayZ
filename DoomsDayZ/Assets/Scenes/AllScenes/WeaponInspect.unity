@@ -264,9 +264,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _ItemWrapper: {fileID: 1072391962}
-  _Items: []
-  _ButtonListeners: []
-  _ItemInitiated: {fileID: 0}
+  _CurrentObjectActive: {fileID: 0}
+  _CurrentItemActive: {fileID: 0}
+  _ItemList: []
+  wrapperDefaultPosition: {x: -0.014374137, y: 0.33940828, z: 0}
+  wrapperDefaultRotation: {x: 0, y: 180, z: -31.64}
 --- !u!1 &1164938227
 GameObject:
   m_ObjectHideFlags: 0
