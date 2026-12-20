@@ -15,9 +15,7 @@ namespace IndieGameAnimationStateData
         [Header("Weapon Set up Details")]
         [SerializeField] private float fixedPositionTiming;
         [SerializeField] private string bodyPartName;//being parent of the item if weapon is grabbed
-        [SerializeField] private float xScale;
-        [SerializeField] private float yScale;
-        [SerializeField] private float zScale;
+
         private bool isAnimated;
 
         private ItemHotBarContainer hotBar;
@@ -59,7 +57,7 @@ namespace IndieGameAnimationStateData
             character._NPCBase._Weapon = PoolObjectManager._GetInstance._GetStandardGameObjectPoolLoader._GetPool(character, _EStandardGameObjectPoolType.HeavyObject, 1); /*StandardGameObjectPoolObjectLoader._GetInstance._GetPool(character, _EStandardGameObjectPoolType.HeavyObject, 1);*/
             character._NPCBase._Weapon.transform.parent = character._BodyPartTransform(bodyPartName); //being child object
             character._NPCBase._Weapon.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-            character._NPCBase._Weapon.transform.localScale = new Vector3(xScale, yScale, zScale);
+           // character._NPCBase._Weapon.transform.localScale = new Vector3(xScale, yScale, zScale);
         }
 
         //HACK: every imported character model should have empty gameobject and place into his hand

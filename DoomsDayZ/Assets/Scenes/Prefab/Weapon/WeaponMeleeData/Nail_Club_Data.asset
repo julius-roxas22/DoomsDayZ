@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55380a22ee8ebf74194221c873c158f2, type: 3}
-  m_Name: Hammer_Data
+  m_Name: Nail_Club_Data
   m_EditorClassIdentifier: 
-  _Damage: 19
+  _Damage: 20
   _AttackParts:
-  - Hammer
+  - Nail Club
   _WeaponHandling: 12
   _Position: {x: -0.058, y: 0.1, z: 0.016}
   _Rotations: {x: -7.157, y: -3.552, z: -107.321}
-  _WeaponObjectPrefab: {fileID: 2923495062865804330, guid: dd3a2a648b64775418a06708f74a1fcc,
+  _WeaponObjectPrefab: {fileID: 6463930976615227425, guid: b3e7c371955b9d04a9a79256bb008328,
     type: 3}
   _WeaponSpriteImage: {fileID: 21300000, guid: 81393cd6e0bb0704b9a9d970763504c7, type: 3}

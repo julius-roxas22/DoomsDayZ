@@ -19,4 +19,10 @@ public class ItemMouseDrag : MonoBehaviour
         _ItemWrapper.transform.Rotate(Vector3.down, mouseX, Space.World);
         _ItemWrapper.transform.Rotate(Vector3.right, mouseY, Space.World);
     }
+
+    private void LateUpdate()
+    {
+        transform.localPosition = new Vector3(0f, -0.3f, 0f);
+        transform.localRotation = Quaternion.identity;
+    }
 }

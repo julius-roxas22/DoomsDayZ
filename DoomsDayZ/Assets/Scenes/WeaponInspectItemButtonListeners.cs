@@ -31,7 +31,6 @@ public class WeaponInspectItemButtonListeners : MonoBehaviour
         Item current = _ItemButtonList._CurrentItemActive;
         _ItemButtonList._CurrentItemActive = _ItemTarget;
         current._ItemImageSelectedIcon.gameObject.SetActive(false);
-        //_ItemButtonList._ItemListIndex(currentActive)._ItemImageSelectedIcon.gameObject.SetActive(false);
     }
 
     private bool checkEverything

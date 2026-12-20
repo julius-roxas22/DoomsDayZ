@@ -113,7 +113,7 @@ public class ItemButtonList : MonoBehaviour
         }
 
         obj.transform.parent = _ItemWrapper.transform;//set as a child object
-        obj.transform.localPosition = new Vector3(0f, -0.3f, 0f);//set new position
+        obj.transform.localPosition = Vector3.zero;
         obj.transform.localRotation = Quaternion.identity;
         if (null == obj.GetComponent<ItemMouseDrag>())//add item mouse drag script as a compnenent when doesnt have yet
         {
