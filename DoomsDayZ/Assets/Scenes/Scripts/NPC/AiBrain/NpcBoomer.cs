@@ -112,7 +112,7 @@ namespace IndieGameNpcSystem
             if (null != obj)
             {
                 obj.transform.position = selfController.transform.position + (Vector3.up * 0.4f);
-                obj.GetComponent<ParticleAndVFXPoolObject>()._ScheduleTurnOff(selfController);
+                obj.GetComponent<ParticleAndVFXPoolObject>()._ScheduleTurnOff(selfController, 1f);
             }
 
             Collider[] colliders = Physics.OverlapSphere(transform.position, explosionRadius);

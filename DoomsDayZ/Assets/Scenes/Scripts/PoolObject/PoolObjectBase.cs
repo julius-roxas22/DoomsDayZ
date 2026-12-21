@@ -25,8 +25,7 @@ namespace IndieGamePoolingSystem
 
                 for (int i = 0; i < maxPoolObject; i++)
                 {
-                    GameObject obj = /*Instantiate(Resources.Load<GameObject>(poolType.ToString()));*/
-                        instantiatePrefab(poolType);
+                    GameObject obj = instantiatePrefab(poolType);
                     pools.Enqueue(obj);
                     obj.SetActive(false);
                 }
@@ -57,8 +56,7 @@ namespace IndieGamePoolingSystem
                 pools = new Queue<GameObject>();
                 for (int i = 0; i < maxPoolObject; i++)
                 {
-                    GameObject obj = /*Instantiate(Resources.Load<GameObject>(poolType.ToString()));*/
-                        instantiatePrefab(poolType);
+                    GameObject obj = instantiatePrefab(poolType);
                     pools.Enqueue(obj);
                     obj.SetActive(false);
                 }

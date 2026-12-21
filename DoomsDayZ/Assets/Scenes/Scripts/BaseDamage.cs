@@ -129,8 +129,7 @@ namespace IndieGameAnimationStateData
                     if (null != info._ParticleEffect)
                     {
                         ParticleSystem particle = info._ParticleEffect;
-                        particle.gameObject.GetComponent<ParticleAndVFXPoolObject>()._ScheduleTurnOff(info._DamageTaker);
-                        //PoolObjectManager._GetInstance._GetParticleAndVFXPoolLoader._ReturnPool(info._DamageTaker, particle.gameObject.GetComponent<ParticleAndVFXPoolObject>());
+                        particle.gameObject.GetComponent<ParticleAndVFXPoolObject>()._ScheduleTurnOff(info._DamageTaker, 2f);
                         info._ParticleEffect = null;
                     }
                 }

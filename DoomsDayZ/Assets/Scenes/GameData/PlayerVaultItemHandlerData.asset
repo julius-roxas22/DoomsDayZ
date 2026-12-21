@@ -13,5 +13,4 @@ MonoBehaviour:
   m_Name: PlayerVaultItemHandlerData
   m_EditorClassIdentifier: 
   _Items:
-  - {fileID: 5460236432652059392, guid: 217ee16bc0a693249adf65b7044f9d41, type: 3}
-  - {fileID: 2081985540835368900, guid: 78f51c355e736cb4fb8a2c24eb343793, type: 3}
+  - {fileID: 6463930976615227425, guid: b3e7c371955b9d04a9a79256bb008328, type: 3}

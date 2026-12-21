@@ -9,22 +9,22 @@ namespace IndieGamePoolingSystem
     public class ParticleAndVFXPoolObject : MonoBehaviour
     {
         public _EParticleAndVFXPoolType _PoolType;
-        [SerializeField] private float timing;
+       // [SerializeField] private float timing;
         private Coroutine routine;
 
-        public void _ScheduleTurnOff(Character character)
+        public void _ScheduleTurnOff(Character character , float durationTurnedOff)
         {
             if (null != routine)
             {
                 StopCoroutine(routine);
             }
 
-            routine = StartCoroutine(scheduleReturnPool(character));
+            routine = StartCoroutine(scheduleReturnPool(character , durationTurnedOff));
         }
 
-        private IEnumerator scheduleReturnPool(Character character)
+        private IEnumerator scheduleReturnPool(Character character , float durationTurnedOff)
         {
-            yield return new WaitForSeconds(timing);
+            yield return new WaitForSeconds(durationTurnedOff);
             PoolObjectManager._GetInstance._GetParticleAndVFXPoolLoader._ReturnPool(character, this);
         }
     }

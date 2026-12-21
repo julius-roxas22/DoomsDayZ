@@ -4,6 +4,7 @@ using UnityEngine;
 using IndieGameCharacterControllerSystem;
 using IndieGameAudioSystem;
 using IndieGameManagersSystem;
+using IndieGamePoolingSystem;
 
 namespace IndieGameInventorySystem
 {
@@ -20,10 +21,14 @@ namespace IndieGameInventorySystem
         [HideInInspector] public BoxCollider _BoxCollider;
 
         private AudioProgress progress;
-        private AudioSource throwSource;
-        private AudioSource collidedSource;
+        private AudioSource throwAudioSource;
+        private AudioSource collidedAudioSource;
         //       private WeaponMeleeData weaponMeleedata;
         private int throwDamage;
+
+        //hold if particle vfx does exist and to timing for disable
+        private Character damageTaker;
+        private ParticleSystem particleVfx;
 
         public override void Awake()
         {
@@ -51,20 +56,27 @@ namespace IndieGameInventorySystem
                     _RigidBody.AddForce(_MoveDirection * reachedEndDistanceForce);
                 }
 
-                throwSource = AudioManager._GetInstance._GetAudioSource(progress, _EAudioType.THROW);
-                throwSource.clip = progress._GetClip(_EAudioType.THROW);
-                throwSource.pitch = 2.5f; // how fast the sound effect
-                throwSource.loop = true;
-                if (!throwSource.isPlaying)
+                throwAudioSource = AudioManager._GetInstance._GetAudioSource(progress, _EAudioType.THROW);
+                throwAudioSource.clip = progress._GetClip(_EAudioType.THROW);
+                throwAudioSource.pitch = 2.5f; // how fast the sound effect
+                throwAudioSource.loop = true;
+                if (!throwAudioSource.isPlaying)
                 {
-                    throwSource.Play();
+                    throwAudioSource.Play();
                 }
             }
             else
             {
-                if (null != throwSource && throwSource.isPlaying)
+                if (null != throwAudioSource && throwAudioSource.isPlaying)
                 {
-                    throwSource.Stop();
+                    throwAudioSource.Stop();
+                }
+
+                if (null != particleVfx && null != damageTaker)
+                {
+                    particleVfx.gameObject.GetComponent<ParticleAndVFXPoolObject>()._ScheduleTurnOff(damageTaker, 2.1f);
+                    particleVfx = null;
+                    damageTaker = null;
                 }
             }
 
@@ -130,6 +142,7 @@ namespace IndieGameInventorySystem
                 _RigidBody.isKinematic = false;
             }
 
+            bloodHitEffect(ownerTriggered, col);
             ownerTriggered._HealthSystem._WeaponProjectileStuck = gameObject;// just to add into weapon stuck projectile; just to add a fail safe when dead body vanished
             isCollided = true;
             _IsThrowing = false;
@@ -145,11 +158,23 @@ namespace IndieGameInventorySystem
             }
 
             //put the audio source here
-            collidedSource = AudioManager._GetInstance._GetAudioSource(progress, _EAudioType.COLLIDE);
-            collidedSource.clip = progress._GetClip(_EAudioType.COLLIDE);
-            if (!collidedSource.isPlaying)
+            collidedAudioSource = AudioManager._GetInstance._GetAudioSource(progress, _EAudioType.COLLIDE);
+            collidedAudioSource.clip = progress._GetClip(_EAudioType.COLLIDE);
+            if (!collidedAudioSource.isPlaying)
             {
-                collidedSource.Play();
+                collidedAudioSource.Play();
+            }
+        }
+
+        private void bloodHitEffect(Character damageTaker, Collider damagePart)
+        {
+            GameObject obj = PoolObjectManager._GetInstance._GetParticleAndVFXPoolLoader._GetPool(damageTaker, _EParticleAndVFXPoolType.Blood_Hit_Effect, 1);
+            if (null != obj)
+            {
+                obj.transform.parent = damagePart.transform;
+                obj.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                particleVfx = obj.GetComponent<ParticleSystem>();
+                this.damageTaker = damageTaker;
             }
         }
 
