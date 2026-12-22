@@ -224,19 +224,6 @@ namespace IndieGameAttackSystem
             hurtSource.Play();
         }
 
-        //TODO: this works fine; however this should be include in pooling system
-        //public void _ShowDamageText(int damage)//it show`s the damage of the attacker
-        //{
-        //    GameObject obj = PoolObjectManager._GetInstance._GetPoolObject(character, _EPoolType.CharacterCanvasTextRootUI, 3);
-        //    if (null != obj)
-        //    {
-        //        obj.transform.SetParent(character._CharacterCanvasContainer.transform);
-        //        obj.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-        //        character._CharacterCanvasContainer._DamageTakenText = obj.GetComponentInChildren<TMP_Text>();
-        //        character._CharacterCanvasContainer._DamageTakenText.SetText(damage.ToString());
-        //    }
-        //}
-
         public void _HitReactionTriggered(Character character)
         {
             if (!character._EnableHitReaction) // add guards here to prevent hit reaction

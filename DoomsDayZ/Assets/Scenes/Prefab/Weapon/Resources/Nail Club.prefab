@@ -726,11 +726,11 @@ Transform:
   m_GameObject: {fileID: 6463930976615227425}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6633650428791666373}
+  - {fileID: 2455293611870997089}
   - {fileID: 658807829786694851}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -878,7 +878,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!1001 &493201898518635988
+--- !u!1001 &8702561830337616240
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -886,11 +886,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8065708481377571378}
     m_Modifications:
-    - target: {fileID: 2881374872687911835, guid: eb44c8bad71e0664694add7fe358988e,
-        type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5634529175168832622, guid: eb44c8bad71e0664694add7fe358988e,
         type: 3}
       propertyPath: m_Name
@@ -904,7 +899,7 @@ PrefabInstance:
     - target: {fileID: 6545772500083462929, guid: eb44c8bad71e0664694add7fe358988e,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.537
+      value: 0.5297
       objectReference: {fileID: 0}
     - target: {fileID: 6545772500083462929, guid: eb44c8bad71e0664694add7fe358988e,
         type: 3}
@@ -951,9 +946,9 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eb44c8bad71e0664694add7fe358988e, type: 3}
---- !u!4 &6633650428791666373 stripped
+--- !u!4 &2455293611870997089 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6545772500083462929, guid: eb44c8bad71e0664694add7fe358988e,
     type: 3}
-  m_PrefabInstance: {fileID: 493201898518635988}
+  m_PrefabInstance: {fileID: 8702561830337616240}
   m_PrefabAsset: {fileID: 0}

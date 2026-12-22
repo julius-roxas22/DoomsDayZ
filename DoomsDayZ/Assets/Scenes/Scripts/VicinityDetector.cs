@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//TODO:check if the gameobject detects on his vicinity is weapon or not
+//check if the gameobject detects on his vicinity is weapon or not
 namespace IndieGameCharacterControllerSystem
 {
     //this script is attached into ground detector game object to detect weapon only

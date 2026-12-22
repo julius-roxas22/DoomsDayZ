@@ -7,7 +7,6 @@ using Cinemachine;
 
 namespace IndieGameGameControllerSystem
 {
-    //TODO: need the specific position to spawn;
     public class SpawnPosition : MonoBehaviour
     {
         private GameObject characterSpawnObj;

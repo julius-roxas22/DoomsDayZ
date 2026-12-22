@@ -1007,6 +1007,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: WeaponHighLight
       objectReference: {fileID: 0}
+    - target: {fileID: 5634529175168832622, guid: eb44c8bad71e0664694add7fe358988e,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6545772500083462929, guid: eb44c8bad71e0664694add7fe358988e,
         type: 3}
       propertyPath: m_LocalPosition.x

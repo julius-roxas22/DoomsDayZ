@@ -95,7 +95,6 @@ namespace IndieGameNpcSystem
             }
         }
 
-        //TODO: need to fix this code
         private bool canThreeSixtyAttack()
         {
             //check if target doesnt have any obstacle with him

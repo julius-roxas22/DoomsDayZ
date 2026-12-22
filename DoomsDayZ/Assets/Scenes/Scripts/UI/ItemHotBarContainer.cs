@@ -7,6 +7,7 @@ using IndieGameCharacterControllerSystem;
 
 namespace IndieGameUISystem
 {
+    //TODO: item hotbars already held when player vault has item
     public class ItemHotBarContainer : MonoBehaviour
     {
         public List<ItemSlotContainer> _ItemSlotContainerList = new List<ItemSlotContainer>();

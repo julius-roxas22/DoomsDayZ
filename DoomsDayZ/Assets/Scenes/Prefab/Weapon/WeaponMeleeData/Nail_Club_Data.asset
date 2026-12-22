@@ -20,4 +20,4 @@ MonoBehaviour:
   _Rotations: {x: 0, y: 0, z: -272.728}
   _WeaponObjectPrefab: {fileID: 6463930976615227425, guid: b3e7c371955b9d04a9a79256bb008328,
     type: 3}
-  _WeaponSpriteImage: {fileID: 21300000, guid: 81393cd6e0bb0704b9a9d970763504c7, type: 3}
+  _WeaponSpriteImage: {fileID: 21300000, guid: 888d38b2e8fc48048bf4f6277ba27039, type: 3}

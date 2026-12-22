@@ -17,8 +17,6 @@ namespace IndieGameManagersSystem
         CharacterCanvasTextRootUI
     }
 
-    //[Obsolete("Deprecated code", true)]
-    //TODO: separate every related pool object to be better structure
     public class PoolObjectManager : Singleton<PoolObjectManager>
     {
         private UIElementPoolObjectLoader uiElementPoolObjectLoader;

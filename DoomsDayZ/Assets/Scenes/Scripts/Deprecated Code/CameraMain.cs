@@ -14,7 +14,7 @@ namespace IndieGameCameraSystem
         private void Update()
         {
 
-            //TODO: enemy and character have different material when its not visible in the game
+            //TODO: add outlined effect when target of the camera is not visible in the game or hide into other gameobjects
 
             setUp();
 
