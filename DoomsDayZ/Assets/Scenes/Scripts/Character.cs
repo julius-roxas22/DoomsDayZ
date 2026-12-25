@@ -9,6 +9,7 @@ using IndieGameHealthSystem;
 using IndieGameInventorySystem;
 using IndieGameAttackSystem;
 using IndieGameUISystem;
+using IndieGameStandardData;
 
 //add another weapon with blade
 //character should be move a bit backwards if taking damage?
@@ -91,25 +92,25 @@ namespace IndieGameCharacterControllerSystem
                 _AttackButtonReset = true;
             }
 
-            if (Physics.Raycast(_BoxCollider.bounds.center, transform.forward, out RaycastHit hit, 8f)) // to become visible the health ui
-            {
-                Character c = hit.collider.transform.root.GetComponent<Character>();
+            //if (Physics.Raycast(_BoxCollider.bounds.center, transform.forward, out RaycastHit hit, 8f)) // to become visible the health ui
+            //{
+            //    Character c = hit.collider.transform.root.GetComponent<Character>();
 
-                if (!_SubController.enabled)
-                {
-                    return;
-                }
+            //    if (!_SubController.enabled)
+            //    {
+            //        return;
+            //    }
 
-                if (null == c)
-                {
-                    return;
-                }
+            //    if (null == c)
+            //    {
+            //        return;
+            //    }
 
-                if (null == c._HealthSystem)
-                {
-                    return;
-                }
-            }
+            //    if (null == c._HealthSystem)
+            //    {
+            //        return;
+            //    }
+            //}
         }
 
         private void OnTriggerEnter(Collider col)
@@ -269,6 +270,16 @@ namespace IndieGameCharacterControllerSystem
             {
                 Destroy(gameObject);//later we add some animation screen death for player
                 CharacterManager._GetInstance._Characters.Remove(this);
+
+                if (null != _NPCBase._DropItem)
+                {
+                    DropItem dropItem = _NPCBase._DropItem;
+                    int randIndex = Random.Range(0, dropItem._ItemSpawnList.Count);
+                    string itemName = dropItem._ItemSpawnList[randIndex].gameObject.name;
+                    GameObject itemSpawn = Instantiate(Resources.Load<GameObject>(itemName));
+
+                    itemSpawn.transform.position = transform.position + (Vector3.up * 0.4f);
+                }
             }
         }
     }

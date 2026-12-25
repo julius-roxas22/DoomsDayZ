@@ -4050,6 +4050,7 @@ MonoBehaviour:
   _MoveDirection: {x: 0, y: 0, z: 0}
   _NPCBase: {fileID: 0}
   _DamageDetector: {fileID: 0}
+  _CharacterCanvasContainer: {fileID: 0}
   _AttackTriggered: 0
   _AttackButtonReset: 0
   _Jump: 0
@@ -4429,6 +4430,7 @@ MonoBehaviour:
   survivorsDetected: []
   navAgent: {fileID: 0}
   _Weapon: {fileID: 0}
+  _DropItem: {fileID: 11400000, guid: 9f0d25d98ff977c42b765fb740b2a452, type: 2}
 --- !u!1 &7746276094349188816
 GameObject:
   m_ObjectHideFlags: 0

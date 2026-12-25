@@ -7,121 +7,125 @@ using IndieGameInventorySystem;
 //instantiate item depends on the data of the player vault that contains button itself
 //instantiate also itembtnlisteners
 //each item attached the button listeners
-public class ItemButtonList : MonoBehaviour
+
+namespace IndieGameUISystem
 {
-    public GameObject _ItemWrapper; //manually assigned
-    public GameObject _CurrentObjectActive;
-    public Item _CurrentItemActive;
-    public List<Item> _ItemList = new List<Item>();
-    [Space(17)]
-    [Header("Item Wrapper Default Position and Rotation")]
-    // use as default everytime item will be select; this is manually assigned
-    [SerializeField] private Vector3 wrapperDefaultPosition;
-    [SerializeField] private Vector3 wrapperDefaultRotation;
-
-    private void Awake()
+    public class ItemButtonList : MonoBehaviour
     {
-        List<GameObject> items = GameManager._GetInstance._GetPlayerVault()._PlayerVaultData._Items;
+        public GameObject _ItemWrapper; //manually assigned
+        public GameObject _CurrentObjectActive;
+        public Item _CurrentItemActive;
+        public List<Item> _ItemList = new List<Item>();
+        [Space(17)]
+        [Header("Item Wrapper Default Position and Rotation")]
+        // use as default everytime item will be select; this is manually assigned
+        [SerializeField] private Vector3 wrapperDefaultPosition;
+        [SerializeField] private Vector3 wrapperDefaultRotation;
 
-        for (int i = 0; i < items.Count; i++)//instantiate item list in item button list
+        private void Awake()
         {
-            GameObject itemObject = Instantiate(Resources.Load<GameObject>("Item"));
-            itemObject.transform.SetParent(transform);
-            Item item = itemObject.GetComponent<Item>();//get the item script to assign the following variables
-            item._WeaponData = items[i].GetComponent<WeaponMelee>()._WeaponMeleeData;
-            item._ItemImageSprite.sprite = item._WeaponData._WeaponSpriteImage;
-            item._ItemName.text = items[i].name;
-            item._ItemImageSelectedIcon.gameObject.SetActive(false);
+            List<GameObject> items = GameManager._GetInstance._GetPlayerVault()._PlayerVaultData._Items;
 
-            if (!_ItemList.Contains(item))
+            for (int i = 0; i < items.Count; i++)//instantiate item list in item button list
             {
-                _ItemList.Add(item);
+                GameObject itemObject = Instantiate(Resources.Load<GameObject>("Item"));
+                itemObject.transform.SetParent(transform);
+                Item item = itemObject.GetComponent<Item>();//get the item script to assign the following variables
+                item._WeaponData = items[i].GetComponent<WeaponMelee>()._WeaponMeleeData;
+                item._ItemImageSprite.sprite = item._WeaponData._WeaponSpriteImage;
+                item._ItemName.text = items[i].name;
+                item._ItemImageSelectedIcon.gameObject.SetActive(false);
+
+                if (!_ItemList.Contains(item))
+                {
+                    _ItemList.Add(item);
+                }
+
+                //instantiate every gameobject prefab and set as the position and active to false by default
+                GameObject prefabObject = Instantiate(Resources.Load<GameObject>(items[i].name));
+                prefabObject.SetActive(false);
+                _SetPosition(prefabObject);
+
+                //instantiate item button listeners for every item object
+                GameObject listenerObject = Instantiate(Resources.Load<GameObject>("ItemButtonListeners"));
+                WeaponInspectItemButtonListeners listeners = listenerObject.GetComponent<WeaponInspectItemButtonListeners>();
+                if (null == listeners._ItemTarget)
+                {
+                    listeners._ItemTarget = item;
+                }
+                listeners._ItemButtonList = this;
+
+                item._MyButton.onClick.AddListener(listeners._OnButtonClick);
             }
 
-            //instantiate every gameobject prefab and set as the position and active to false by default
-            GameObject prefabObject = Instantiate(Resources.Load<GameObject>(items[i].name));
-            prefabObject.SetActive(false);
-            _SetPosition(prefabObject);
-
-            //instantiate item button listeners for every item object
-            GameObject listenerObject = Instantiate(Resources.Load<GameObject>("ItemButtonListeners"));
-            WeaponInspectItemButtonListeners listeners = listenerObject.GetComponent<WeaponInspectItemButtonListeners>();
-            if (null == listeners._ItemTarget)
-            {
-                listeners._ItemTarget = item;
-            }
-            listeners._ItemButtonList = this;
-
-            item._MyButton.onClick.AddListener(listeners._OnButtonClick);
+            //set the random item visible at the very first time
+            int randIndex = Random.Range(0, _ItemWrapper.transform.childCount);
+            _CurrentObjectActive = _ItemWrapper.transform.GetChild(randIndex).gameObject;
+            _CurrentObjectActive.SetActive(true);
+            Item currentItem = _ItemList[randIndex]/*._ItemImageSelectedIcon.gameObject.SetActive(true)*/;
+            _CurrentItemActive = currentItem;
+            currentItem._ItemImageSelectedIcon.gameObject.SetActive(true);
         }
 
-        //set the random item visible at the very first time
-        int randIndex = Random.Range(0, _ItemWrapper.transform.childCount);
-        _CurrentObjectActive = _ItemWrapper.transform.GetChild(randIndex).gameObject;
-        _CurrentObjectActive.SetActive(true);
-        Item currentItem = _ItemList[randIndex]/*._ItemImageSelectedIcon.gameObject.SetActive(true)*/;
-        _CurrentItemActive = currentItem;
-        currentItem._ItemImageSelectedIcon.gameObject.SetActive(true);
-    }
-
-    public Item _GetItemList(Item current)
-    {
-        if (_ItemList.Count == 0)
+        public Item _GetItemList(Item current)
         {
+            if (_ItemList.Count == 0)
+            {
+                return null;
+            }
+
+            for (int i = 0; i < _ItemList.Count; i++)
+            {
+                if (current == _ItemList[i])
+                {
+                    return _ItemList[i];
+                }
+            }
+
             return null;
         }
 
-        for (int i = 0; i < _ItemList.Count; i++)
+        public int _GetChildIndexItemWrapper(GameObject current)
         {
-            if (current == _ItemList[i])
+            if (_ItemWrapper.transform.childCount == 0)
             {
-                return _ItemList[i];
+                return -1;
             }
-        }
 
-        return null;
-    }
+            Transform parent = _ItemWrapper.transform;
 
-    public int _GetChildIndexItemWrapper(GameObject current)
-    {
-        if (_ItemWrapper.transform.childCount == 0)
-        {
+            for (int i = 0; i < parent.childCount; i++)
+            {
+                GameObject prefab = parent.GetChild(i).gameObject.GetComponent<WeaponMelee>()._WeaponMeleeData._WeaponObjectPrefab;
+                if (current == prefab)
+                {
+                    return i;
+                }
+            }
+
             return -1;
         }
 
-        Transform parent = _ItemWrapper.transform;
-
-        for (int i = 0; i < parent.childCount; i++)
+        //reusable method
+        public void _SetPosition(GameObject obj)
         {
-            GameObject prefab = parent.GetChild(i).gameObject.GetComponent<WeaponMelee>()._WeaponMeleeData._WeaponObjectPrefab;
-            if (current == prefab)
+            Rigidbody rb = obj.GetComponent<Rigidbody>();
+            if (rb.useGravity)
             {
-                return i;
+                rb.useGravity = false;//disable the gravity of the item
             }
+
+            obj.transform.parent = _ItemWrapper.transform;//set as a child object
+            obj.transform.localPosition = Vector3.zero;
+            obj.transform.localRotation = Quaternion.identity;
+            if (null == obj.GetComponent<ItemMouseDrag>())//add item mouse drag script as a compnenent when doesnt have yet
+            {
+                ItemMouseDrag mouseDrag = obj.AddComponent<ItemMouseDrag>();
+                mouseDrag._ItemWrapper = _ItemWrapper;
+            }
+
+            _ItemWrapper.transform.position = wrapperDefaultPosition;
+            _ItemWrapper.transform.rotation = Quaternion.Euler(wrapperDefaultRotation);
         }
-
-        return -1;
-    }
-
-    //reusable method
-    public void _SetPosition(GameObject obj)
-    {
-        Rigidbody rb = obj.GetComponent<Rigidbody>();
-        if (rb.useGravity)
-        {
-            rb.useGravity = false;//disable the gravity of the item
-        }
-
-        obj.transform.parent = _ItemWrapper.transform;//set as a child object
-        obj.transform.localPosition = Vector3.zero;
-        obj.transform.localRotation = Quaternion.identity;
-        if (null == obj.GetComponent<ItemMouseDrag>())//add item mouse drag script as a compnenent when doesnt have yet
-        {
-            ItemMouseDrag mouseDrag = obj.AddComponent<ItemMouseDrag>();
-            mouseDrag._ItemWrapper = _ItemWrapper;
-        }
-
-        _ItemWrapper.transform.position = wrapperDefaultPosition;
-        _ItemWrapper.transform.rotation = Quaternion.Euler(wrapperDefaultRotation);
     }
 }

@@ -120,7 +120,6 @@ namespace IndieGameCharacterControllerSystem
 
             Vector3 impactDamage = _Attacker.transform.TransformDirection(_DirectionDamageImpact);
             triggerBody.AddForce(impactDamage);
-            //triggerBody.AddForceAtPosition(impactDamage, _Attacker.transform.forward, ForceMode.Impulse);
 
             if (_Character._IsEquiped) //check if already carrying weapon
             {

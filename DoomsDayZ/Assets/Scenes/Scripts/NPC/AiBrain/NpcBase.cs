@@ -4,9 +4,17 @@ using UnityEngine;
 using IndieGameCharacterControllerSystem;
 using UnityEngine.AI;
 using IndieGameManagersSystem;
+using IndieGameStandardData;
 
 namespace IndieGameNpcSystem
 {
+    public enum _ENpcLevel
+    {
+        LEVEL1,
+        LEVEL2,
+        LEVEL3
+    }
+
     public enum _ENpcState
     {
         IDLE,
@@ -51,6 +59,11 @@ namespace IndieGameNpcSystem
         [Header("Components")]
         public NavMeshAgent navAgent;
         public GameObject _Weapon; // zombie weapon; if necessary
+
+        //data to be spawn when npc died
+        [Space(17)]
+        [Header("Item Data")]
+        public DropItem _DropItem;
 
         protected virtual void Start() // virtual means a function with pre-implemented logic inside of curly braces
         {

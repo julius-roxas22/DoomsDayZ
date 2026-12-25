@@ -2780,18 +2780,19 @@ MonoBehaviour:
   _AllyType: 1
   _IsEquiped: 0
   _EnableHitReaction: 0
+  _WeaponOnHand: {fileID: 0}
   _HealthSystem: {fileID: 0}
   _Animator: {fileID: 0}
   _RigidBody: {fileID: 0}
-  _WeaponAndGroundFilterChecker: {fileID: 0}
+  _VicinityDetector: {fileID: 0}
   _Controller: {fileID: 0}
   _SubController: {fileID: 0}
-  _EnvironmentDetectedList: []
   _BoxCollider: {fileID: 0}
   _CharacterRagdoll: {fileID: 0}
   _MoveDirection: {x: 0, y: 0, z: 0}
   _NPCBase: {fileID: 0}
   _DamageDetector: {fileID: 0}
+  _CharacterCanvasContainer: {fileID: 0}
   _AttackTriggered: 0
   _AttackButtonReset: 0
   _Jump: 0
@@ -2832,6 +2833,11 @@ MonoBehaviour:
   _IsGrabbingWeapon: 0
   _IsDroppingWeapon: 0
   _IsPressedKeyR: 0
+  _IsPressKeyX: 0
+  _IsPressedKey1: 0
+  _IsPressedKey2: 0
+  _IsPressedKey3: 0
+  _IsPressedKey4: 0
   _IsJumped: 0
 --- !u!114 &8376747229049316061
 MonoBehaviour:
@@ -2895,16 +2901,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f19a15630405584a8abc332e8b1210f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _DefenseData: {fileID: 11400000, guid: 43c8aca06bb10ac489bddbc33d399adb, type: 2}
   _StaminaToDecrease: 0
   _CriticalDamage: 0
-  _BodyPartCameraToFollow: 
   _CriticalChance: 0
   _CurrentCriticalChance: 0
   _HasCritChance: 0
+  _BodyPartCameraToFollow: 
   _WeaponProjectileStuck: {fileID: 0}
   _HitReactionList:
   - {fileID: 9100000, guid: 84e3f5b7b3dfcaf4289521e922148cca, type: 2}
-  _DefenseData: {fileID: 11400000, guid: 43c8aca06bb10ac489bddbc33d399adb, type: 2}
 --- !u!114 &250915801645171054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3133,6 +3139,7 @@ MonoBehaviour:
   survivorsDetected: []
   navAgent: {fileID: 0}
   _Weapon: {fileID: 0}
+  _DropItem: {fileID: 11400000, guid: 9f0d25d98ff977c42b765fb740b2a452, type: 2}
 --- !u!1 &5254407920721030362
 GameObject:
   m_ObjectHideFlags: 0
@@ -3668,10 +3675,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _RadiusToDetect: 0.45
-  weaponMask:
-    serializedVersion: 2
-    m_Bits: 128
-  WeaponDetects: []
+  _VicinityDetects: []
 --- !u!1 &6440412694607430413
 GameObject:
   m_ObjectHideFlags: 0

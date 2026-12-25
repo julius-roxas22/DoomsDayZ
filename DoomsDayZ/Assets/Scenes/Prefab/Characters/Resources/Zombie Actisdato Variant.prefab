@@ -1532,6 +1532,7 @@ MonoBehaviour:
   survivorsDetected: []
   navAgent: {fileID: 0}
   _Weapon: {fileID: 0}
+  _DropItem: {fileID: 11400000, guid: 9f0d25d98ff977c42b765fb740b2a452, type: 2}
   insigthRange: 30
   backSenses: 0.8
   throwCooldown: 9
