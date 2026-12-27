@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using IndieGameNpcSystem;
 
+//data that is being dropped if npc dead
 namespace IndieGameStandardData
 {
     [CreateAssetMenu(fileName = "New DropItem Data", menuName = "IndieGamePractice/Standard/DropItemData")]

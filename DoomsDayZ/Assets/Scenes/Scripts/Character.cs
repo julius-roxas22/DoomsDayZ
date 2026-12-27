@@ -277,8 +277,8 @@ namespace IndieGameCharacterControllerSystem
                     int randIndex = Random.Range(0, dropItem._ItemSpawnList.Count);
                     string itemName = dropItem._ItemSpawnList[randIndex].gameObject.name;
                     GameObject itemSpawn = Instantiate(Resources.Load<GameObject>(itemName));
-
-                    itemSpawn.transform.position = transform.position + (Vector3.up * 0.4f);
+                    Debug.Log(itemSpawn.name + " is spawn");
+                    itemSpawn.transform.position = transform.position + (Vector3.up * 0.2f);
                 }
             }
         }

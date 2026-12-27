@@ -58,13 +58,23 @@ namespace IndieGameUISystem
                 item._MyButton.onClick.AddListener(listeners._OnButtonClick);
             }
 
-            //set the random item visible at the very first time
-            int randIndex = Random.Range(0, _ItemWrapper.transform.childCount);
-            _CurrentObjectActive = _ItemWrapper.transform.GetChild(randIndex).gameObject;
-            _CurrentObjectActive.SetActive(true);
-            Item currentItem = _ItemList[randIndex]/*._ItemImageSelectedIcon.gameObject.SetActive(true)*/;
-            _CurrentItemActive = currentItem;
-            currentItem._ItemImageSelectedIcon.gameObject.SetActive(true);
+            //set visible item in first index
+            if (_ItemWrapper.transform.childCount > 0)
+            {
+                //int randIndex = Random.Range(0, _ItemWrapper.transform.childCount);
+                //_CurrentObjectActive = _ItemWrapper.transform.GetChild(randIndex).gameObject;
+                //_CurrentObjectActive.SetActive(true);
+                //Item currentItem = _ItemList[randIndex]/*._ItemImageSelectedIcon.gameObject.SetActive(true)*/;
+                //_CurrentItemActive = currentItem;
+                //currentItem._ItemImageSelectedIcon.gameObject.SetActive(true);
+
+                Item firstSelectedItem = _ItemList[0];
+                firstSelectedItem._ItemImageSelectedIcon.gameObject.SetActive(true);
+                _CurrentItemActive = firstSelectedItem;
+                _CurrentObjectActive = _ItemWrapper.transform.GetChild(0).gameObject;
+                _CurrentObjectActive.SetActive(true);
+                _ResetItemWrapperTransform();
+            }
         }
 
         public Item _GetItemList(Item current)
@@ -107,6 +117,7 @@ namespace IndieGameUISystem
         }
 
         //reusable method
+        //default reset position
         public void _SetPosition(GameObject obj)
         {
             Rigidbody rb = obj.GetComponent<Rigidbody>();
@@ -123,7 +134,10 @@ namespace IndieGameUISystem
                 ItemMouseDrag mouseDrag = obj.AddComponent<ItemMouseDrag>();
                 mouseDrag._ItemWrapper = _ItemWrapper;
             }
+        }
 
+        public void _ResetItemWrapperTransform()
+        {
             _ItemWrapper.transform.position = wrapperDefaultPosition;
             _ItemWrapper.transform.rotation = Quaternion.Euler(wrapperDefaultRotation);
         }
