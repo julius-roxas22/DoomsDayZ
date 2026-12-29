@@ -52,11 +52,6 @@ namespace IndieGameAnimationStateData
                     return;
                 }
 
-                //if (isAnimateTranstion)
-                //{
-                //    return;
-                //}
-
                 if (!character._IsEquiped)
                 {
                     isAnimateTranstion = true;
@@ -74,12 +69,7 @@ namespace IndieGameAnimationStateData
                     return;
                 }
 
-                //if (isAnimateTranstion)
-                //{
-                //    return;
-                //}
-
-                hotBar._SetSlotActiveDefault(character);
+                hotBar._DisArmedItem(character);
                 isAnimateTranstion = true;
                 animator.SetBool(_ETransitionParameters.SetArmed.ToString(), isAnimateTranstion);
             }

@@ -1348,6 +1348,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Zombie Yaku (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7291534041142480270, guid: ecc914cc7ced152459515f633432feb6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2061,11 +2066,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Nail Flocker
-      objectReference: {fileID: 0}
-    - target: {fileID: 5460236432652059392, guid: 217ee16bc0a693249adf65b7044f9d41,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9051656649970397459, guid: 217ee16bc0a693249adf65b7044f9d41,
         type: 3}
@@ -4417,6 +4417,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Zombie Yaku (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 7291534041142480270, guid: ecc914cc7ced152459515f633432feb6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6066,7 +6071,7 @@ PrefabInstance:
     - target: {fileID: 4292519174238974944, guid: ecc914cc7ced152459515f633432feb6,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.78
+      value: -9.36
       objectReference: {fileID: 0}
     - target: {fileID: 4292519174238974944, guid: ecc914cc7ced152459515f633432feb6,
         type: 3}
@@ -6076,7 +6081,7 @@ PrefabInstance:
     - target: {fileID: 4292519174238974944, guid: ecc914cc7ced152459515f633432feb6,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -12.71
+      value: -11.96
       objectReference: {fileID: 0}
     - target: {fileID: 4292519174238974944, guid: ecc914cc7ced152459515f633432feb6,
         type: 3}
@@ -6117,6 +6122,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Zombie Yaku
+      objectReference: {fileID: 0}
+    - target: {fileID: 7291534041142480270, guid: ecc914cc7ced152459515f633432feb6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6759,11 +6769,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Buckle Pipe
-      objectReference: {fileID: 0}
-    - target: {fileID: 2081985540835368900, guid: 78f51c355e736cb4fb8a2c24eb343793,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3080439095699910103, guid: 78f51c355e736cb4fb8a2c24eb343793,
         type: 3}
@@ -8898,6 +8903,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Zombie Yaku (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 7291534041142480270, guid: ecc914cc7ced152459515f633432feb6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10005,11 +10015,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Nail Club
-      objectReference: {fileID: 0}
-    - target: {fileID: 6463930976615227425, guid: b3e7c371955b9d04a9a79256bb008328,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8065708481377571378, guid: b3e7c371955b9d04a9a79256bb008328,
         type: 3}

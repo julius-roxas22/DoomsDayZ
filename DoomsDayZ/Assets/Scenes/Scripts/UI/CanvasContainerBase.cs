@@ -21,7 +21,7 @@ namespace IndieGameUISystem
         {
             if (null != GameManager._GetInstance._GetGameUI()) // check if there is a game ui object in the scene, to prevent error when start game
             {
-                GameManager._GetInstance._GetGameUI()._AddDicCanvasContainer(this);
+                //GameManager._GetInstance._GetGameUI()._AddDicCanvasContainer(this);
             }
         }
 

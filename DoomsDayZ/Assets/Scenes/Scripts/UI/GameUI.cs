@@ -117,6 +117,7 @@ namespace IndieGameUISystem
             _SliderScreenUIPlayerStaminaBar.value = _GameController._Character._HealthSystem._DefenseData._CurrentStamina;
         }
 
+        //TODO:error expected in GameUI script
         public void _UpdatePlayerHealthBar(Character character)
         {
             CharacterCanvasContainer characterCanvasContainer = getCharacterCanvas(character);

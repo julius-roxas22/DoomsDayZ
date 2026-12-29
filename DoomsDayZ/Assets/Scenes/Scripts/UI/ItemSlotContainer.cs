@@ -19,7 +19,7 @@ namespace IndieGameUISystem
         {
             _ItemImage = transform.GetChild(0).GetComponent<Image>();
             _ItemActiveHightLight = transform.GetChild(1).GetComponent<Image>();
-            _ItemActiveHightLight.gameObject.SetActive(false);//default set to active; it will active only when its equiped
+            _ItemActiveHightLight.gameObject.SetActive(false);//default set to active; it will active only when it equiped
         }
     }
 }

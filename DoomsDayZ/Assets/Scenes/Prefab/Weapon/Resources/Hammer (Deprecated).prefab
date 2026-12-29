@@ -97,7 +97,7 @@ GameObject:
   - component: {fileID: 1846591162377922457}
   - component: {fileID: 2379551617086868127}
   m_Layer: 7
-  m_Name: Hammer
+  m_Name: Hammer (Deprecated)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
