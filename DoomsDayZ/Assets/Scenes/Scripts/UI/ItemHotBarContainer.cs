@@ -25,6 +25,26 @@ namespace IndieGameUISystem
             {
                 playerVault = GameManager._GetInstance._GetPlayerVault();
             }
+
+            if (playerVault._PlayerVaultData._Items.Count > 0)
+            {
+                foreach (GameObject obj in playerVault._PlayerVaultData._Items)
+                {
+                    playerVault._Items.Add(obj);
+                    Debug.Log(obj.name + " added into list of player vault");
+                }
+                Debug.Log("Playervaultdata has item");
+            }
+
+            if (playerVault._Items.Count > 0)
+            {
+                foreach (GameObject obj in playerVault._Items)
+                {
+                    _SetItemHeld(obj);
+                    Debug.Log("Set the item held " + obj.name);
+                }
+                Debug.Log("player vault has data now");
+            }
         }
 
         //check every item slot if full

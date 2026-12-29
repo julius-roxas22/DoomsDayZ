@@ -58,7 +58,7 @@ namespace IndieGameAnimationStateData
 
             if (GameManager._GetInstance._GetItemHotbarContainer()._IsItemSlotIsFull)
             {
-                gameUI._ShowBottomTextUI();
+                gameUI._ShowBottomTextUI();//show warning/error message at the bottom of the screen
                 return;
             }
 

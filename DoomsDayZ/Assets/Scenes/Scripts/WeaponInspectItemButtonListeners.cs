@@ -8,11 +8,10 @@ namespace IndieGameUISystem
     {
         public Item _ItemTarget;
         public ItemButtonList _ItemButtonList;
-        //public GameObject _SelfActive;//use to check if still active if null then it can visible
 
         public void _OnButtonClick()
         {
-            if (!checkEverything)//add some guards here
+            if (_ItemTarget == _ItemButtonList._CurrentItemActive)
             {
                 return;
             }
@@ -20,46 +19,16 @@ namespace IndieGameUISystem
             GameObject currentActive = _ItemButtonList._CurrentObjectActive; // get the current to disable
             int childIndex = _ItemButtonList._GetChildIndexItemWrapper(_ItemTarget._WeaponData._WeaponObjectPrefab); // get child index of item clone object
             _ItemButtonList._CurrentObjectActive = _ItemButtonList._ItemWrapper.transform.GetChild(childIndex).gameObject; // set new active item
+            currentActive.SetActive(false);//disable the last item
+            _ItemButtonList._CurrentObjectActive.SetActive(true);//enable the new item
+            _ItemTarget._ItemImageSelectedIcon.gameObject.SetActive(true);//enable the new item icon selected
 
-            //if (null == _SelfActive)
-            //{
-            //    _SelfActive = _ItemButtonList._CurrentObjectActive;
-            //}
-
-            //_ItemButtonList._SetPosition(_ItemButtonList._CurrentObjectActive);
-            _ItemButtonList._CurrentObjectActive.SetActive(true);
-            _ItemTarget._ItemImageSelectedIcon.gameObject.SetActive(true);
-            currentActive.SetActive(false);
-
+            //get the last item and disable
             Item current = _ItemButtonList._CurrentItemActive;
             _ItemButtonList._CurrentItemActive = _ItemTarget;
             current._ItemImageSelectedIcon.gameObject.SetActive(false);
-
-            _ItemButtonList._ResetItemWrapperTransform();
-        }
-
-        private bool checkEverything
-        {
-            get
-            {
-                if (null == _ItemTarget)
-                {
-                    return false;
-                }
-
-                //if (_ItemButtonList._ItemWrapper.transform.childCount == 0)
-                //{
-                //    return false;
-                //}
-
-                //TODO:cannot selected the same duplicate weapon; it should be able to select even duplicate and itembutton can click only once
-                if (/*_ItemButtonList._CurrentObjectActive == _SelfActive || */_ItemTarget == _ItemButtonList._CurrentItemActive)
-                {
-                    return false;
-                }
-
-                return true;
-            }
+            _ItemButtonList._ResetItemWrapperTransform();//reset the transform of the item wrapper
+                                                         // Debug.Log(_ItemTarget._WeaponData._WeaponObjectPrefab + " selected");
         }
     }
 }

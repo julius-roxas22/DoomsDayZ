@@ -61,13 +61,6 @@ namespace IndieGameUISystem
             //set visible item in first index
             if (_ItemWrapper.transform.childCount > 0)
             {
-                //int randIndex = Random.Range(0, _ItemWrapper.transform.childCount);
-                //_CurrentObjectActive = _ItemWrapper.transform.GetChild(randIndex).gameObject;
-                //_CurrentObjectActive.SetActive(true);
-                //Item currentItem = _ItemList[randIndex]/*._ItemImageSelectedIcon.gameObject.SetActive(true)*/;
-                //_CurrentItemActive = currentItem;
-                //currentItem._ItemImageSelectedIcon.gameObject.SetActive(true);
-
                 Item firstSelectedItem = _ItemList[0];
                 firstSelectedItem._ItemImageSelectedIcon.gameObject.SetActive(true);
                 _CurrentItemActive = firstSelectedItem;

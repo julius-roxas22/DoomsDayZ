@@ -14,6 +14,7 @@ namespace IndieGameUISystem
         public List<GameObject> _Items = new List<GameObject>();
         public PlayerVaultData _PlayerVaultData;
 
+        //TODO: this should be able to pick stone upgrade kit
         public void _AddItems(GameObject obj)
         {
             _Items.Add(obj);
