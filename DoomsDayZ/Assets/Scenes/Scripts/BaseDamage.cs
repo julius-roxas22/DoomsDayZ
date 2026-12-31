@@ -9,6 +9,7 @@ using IndieGameHealthSystem;
 using IndieGameUISystem;
 using IndieGameManagersSystem;
 
+//TODO: every attack must use stamina
 namespace IndieGameAnimationStateData
 {
     [CreateAssetMenu(fileName = "New Ability", menuName = "IndieGamePractice/Ability/BaseDamage")]

@@ -37,6 +37,11 @@ namespace IndieGameUISystem
                     continue;
                 }
 
+                if (!c._SubController.enabled)
+                {
+                    continue;
+                }
+
                 if (c._VicinityDetector._VicinityDetects.Contains(weaponMelee.GetComponent<Collider>()))
                 {
                     if (!isShowsUpPanel)
