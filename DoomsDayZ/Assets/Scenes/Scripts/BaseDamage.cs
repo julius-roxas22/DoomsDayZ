@@ -16,8 +16,8 @@ namespace IndieGameAnimationStateData
     public class BaseDamage : BaseStateData
     {
         [Header("Basic Setup")]
-        //public _EPoolType _ProjectileType; // just to initiate specific pool object prefab
         [SerializeField] private _EStandardGameObjectPoolType poolType;
+        [SerializeField] private float consumedStamina;
         [SerializeField] public float _StartTime;
         [SerializeField] public float _EndTime;
         public bool _MustCollide;
@@ -46,11 +46,13 @@ namespace IndieGameAnimationStateData
         {
             character._AttackTriggered = false;
 
-            HealthSystem healthSystem = character._HealthSystem;
+            // HealthSystem healthSystem = character._HealthSystem;
 
-            healthSystem._DefenseData._CurrentStamina = Mathf.Clamp(
-                healthSystem._DefenseData._CurrentStamina - healthSystem._StaminaToDecrease,
-                1f, healthSystem._DefenseData._MaximumStamina);//stamina will decrease   
+            //stamina will decrease   
+            //healthSystem._DefenseData._CurrentStamina = Mathf.Clamp(
+            //    healthSystem._DefenseData._CurrentStamina - healthSystem._StaminaToDecrease,
+            //    1f, healthSystem._DefenseData._MaximumStamina);
+
             animator.SetBool(_ETransitionParameters.Attack.ToString(), false);
 
             if (character._IsEquiped) // set a value if player have weapon and equiped
@@ -134,6 +136,8 @@ namespace IndieGameAnimationStateData
                         info._ParticleEffect = null;
                     }
                 }
+
+                character._HealthSystem._DefenseData._CurrentStamina -= consumedStamina;
             }
         }
 

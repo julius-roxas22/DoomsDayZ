@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 123ComboBaseDamage_2
   m_EditorClassIdentifier: 
   poolType: 1
+  consumedStamina: 1
   _StartTime: 0.42
   _EndTime: 0.85
   _MustCollide: 1

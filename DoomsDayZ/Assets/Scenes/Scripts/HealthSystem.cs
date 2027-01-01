@@ -40,7 +40,7 @@ namespace IndieGameHealthSystem
         public DefenseData _DefenseData;
 
         [Header("Attack Details")]
-        public float _StaminaToDecrease;
+        //public float _StaminaToDecrease;
         public float _CriticalDamage;
 
         [Range(0f, 1f)]
@@ -90,13 +90,10 @@ namespace IndieGameHealthSystem
             HealthSystem healthSystem = character._HealthSystem;
             float prevStamina = healthSystem._DefenseData._CurrentStamina;
 
-            if (character._SubController.enabled)
-            {
-                healthSystem._DefenseData._CurrentStamina = Mathf.Min(
-                    healthSystem._DefenseData._CurrentStamina + ((healthSystem._DefenseData._INT * 0.8f) * Time.deltaTime),
-                    healthSystem._DefenseData._MaximumStamina
-                    );
-            }
+            healthSystem._DefenseData._CurrentStamina = Mathf.Min(
+                healthSystem._DefenseData._CurrentStamina + ((healthSystem._DefenseData._INT * 0.8f) * Time.deltaTime),
+                healthSystem._DefenseData._MaximumStamina
+                );
 
             if (!Mathf.Approximately(prevStamina, healthSystem._DefenseData._CurrentStamina))
             {
@@ -140,7 +137,7 @@ namespace IndieGameHealthSystem
 
                 if (healthSystem._DefenseData._CurrentStamina > weaponHandling)
                 {
-                    healthSystem._StaminaToDecrease = weaponHandling;
+                    //healthSystem._StaminaToDecrease = weaponHandling;
                     return true;
                 }
             }
@@ -148,7 +145,7 @@ namespace IndieGameHealthSystem
             {
                 if (healthSystem._DefenseData._CurrentStamina > 2.5f)
                 {
-                    healthSystem._StaminaToDecrease = 2.5f;
+                    //healthSystem._StaminaToDecrease = 2.5f;
                     return true;
                 }
             }

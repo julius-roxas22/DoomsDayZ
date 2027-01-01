@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 123OneHandComboBaseDamage_3(OneHand)
   m_EditorClassIdentifier: 
   poolType: 1
+  consumedStamina: 5
   _StartTime: 0.35
   _EndTime: 0.58
   _MustCollide: 1

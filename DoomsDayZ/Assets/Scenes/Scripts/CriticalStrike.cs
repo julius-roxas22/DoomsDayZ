@@ -15,7 +15,7 @@ namespace IndieGameAnimationStateData
         {
             HealthSystem healthSystem = character._HealthSystem;
 
-            healthSystem._StaminaToDecrease = 0f;
+            //healthSystem._StaminaToDecrease = 0f;
             healthSystem._DefenseData._CurrentStamina = Mathf.Clamp(healthSystem._DefenseData._CurrentStamina - abilityConsumed, 1f, healthSystem._DefenseData._MaximumStamina);
             HealthSystem health = character._HealthSystem;
 
