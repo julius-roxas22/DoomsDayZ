@@ -4,6 +4,7 @@ using UnityEngine;
 using IndieGameManagersSystem;
 using IndieGameCharacterControllerSystem;
 
+//this script is a base class; shared both item and character, use it into UI panel
 namespace IndieGameUISystem
 {
     public enum _ECanvasContainerType
@@ -21,10 +22,10 @@ namespace IndieGameUISystem
         {
             // check if there is a game ui object in the scene, to prevent error when start game
             //temporary remove this line of code
-            //if (null != GameManager._GetInstance._GetGameUI()) 
-            //{
-            //    GameManager._GetInstance._GetGameUI()._AddDicCanvasContainer(this);
-            //}
+            if (null != GameManager._GetInstance._GetGameUI())
+            {
+                GameManager._GetInstance._GetGameUI()._AddDicCanvasContainer(this);
+            }
         }
 
         protected virtual void Update()

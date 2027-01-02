@@ -91,26 +91,6 @@ namespace IndieGameCharacterControllerSystem
             {
                 _AttackButtonReset = true;
             }
-
-            //if (Physics.Raycast(_BoxCollider.bounds.center, transform.forward, out RaycastHit hit, 8f)) // to become visible the health ui
-            //{
-            //    Character c = hit.collider.transform.root.GetComponent<Character>();
-
-            //    if (!_SubController.enabled)
-            //    {
-            //        return;
-            //    }
-
-            //    if (null == c)
-            //    {
-            //        return;
-            //    }
-
-            //    if (null == c._HealthSystem)
-            //    {
-            //        return;
-            //    }
-            //}
         }
 
         private void OnTriggerEnter(Collider col)

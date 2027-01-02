@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+//TODO: fix the collider; because sometimes collider or damage detector doesnt work when the scale frame is set to low value
 namespace IndieGameCharacterControllerSystem
 {
     public enum _EBodyPartType

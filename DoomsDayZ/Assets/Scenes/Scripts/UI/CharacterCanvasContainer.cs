@@ -19,10 +19,22 @@ namespace IndieGameUISystem
         public Slider _CharacterHealthBar; // attached slider manually
         public float healthBarIMGTransitionSpeed = 15f;
 
+        public GameObject _HealthBar;
         protected override void Awake()
         {
             base.Awake();
             _CharacterOwner = GetComponentInParent<Character>();
+        }
+
+        protected override void Update()
+        {
+            base.Update();
+            if (null != _HealthBar)
+            {
+                Vector3 pos = _CharacterOwner.transform.position + Vector3.up * 2f;
+                _HealthBar.transform.SetPositionAndRotation(pos, Quaternion.identity);
+                //_HealthBar.transform.LookAt(CameraManager._GetInstance._Cam.transform);
+            }
         }
     }
 }
